@@ -1,0 +1,41 @@
+2000-02-25  Frank Ch. Eigler  <fche@cygnus.com>
+
+	* config/mh-winx86pic, config/mt-winx86pic: New files.
+
+Tue Sep  7 23:31:01 1999  Linas Vepstas  <linas@linas.org>
+  
+	* mh-openedition: New file.
+
+Wed Sep 22 16:52:24 1999  Christopher Faylor <cgf@cygnus.com>
+
+	* config/mh-cygwin: Make EXTRA_* variables cumulative.
+	* config/mt-wince: Ditto.
+
+1999-05-28  DJ Delorie  <dj@cygnus.com>
+
+	* mt-wince: New file, build/install utils
+
+Fri Dec 11 16:58:26 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* mt-skyb: New file.
+
+Mon Jul 27 16:23:04 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* mt-sky (install-dvp-gas): Delete.
+
+Fri Jul 24 19:54:21 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* mt-sky (install-dvp-gas): New rule.
+
+Fri Jul 24 08:46:41 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* mt-sky: New file.
+
+Mon Feb 24 22:37:52 1997  Gavin Koch  <gavin@cygnus.com>
+
+	* mt-r5900 (LDFLAGS_FOR_TARGET): changed to idt.
+
+Fri Feb  7 16:39:29 1997  Gavin Koch  <gavin@cygnus.com>
+
+	* mt-r5900: added, 5900 specific flags.
+

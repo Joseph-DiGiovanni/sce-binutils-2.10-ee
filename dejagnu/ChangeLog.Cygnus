@@ -1,0 +1,65 @@
+2000-04-25  Felix Lee  <flee@cygnus.com>
+
+	* baseboards/tx39-sim.exp: Use idt, not dve linker script.  Delete
+	misleading comments and null statements.
+
+2000-04-13  Felix Lee  <flee@cygnus.com>
+
+	* contrib/test-tool: don't pass -v -v to dejagnu.  chews up too
+	much disk space.
+
+2000-04-10  Frank Ch. Eigler  <fche@redhat.com>
+
+	* baseboards/mips-sim.exp (ldscript): Use -Tfoo, not -Wl,-Tfoo.
+	(needs_status_wrapper): Set it.
+	* config/sim.exp (sim_load): Treat absence of "EXIT" wrapper message
+	as a failure.
+
+Mon Feb 21 10:10:16 2000  Andrew Cagney  <cagney@b1.cygnus.com>
+
+	* DEJAGNU-HACK-RULES: New file.
+
+Mon Aug 17 09:55:02 1998  Frank Ch. Eigler  <fche@cygnus.com>
+
+	* baseboards/r5900el-sim.exp (gdb_init_command): Add detection of
+	soft-float compilation.
+
+Thu Aug 13 18:14:01 EDT 1998  Jim Lemke  <jlemke@cygnus.com>
+
+	* baseboards/vpu-sim.exp created for new target vpu-elf.
+
+Fri Jul 31 11:58:13 1998  Frank Ch. Eigler  <fche@cygnus.com>
+
+	* baseboards/sky-sim.exp (gdb_init_command): Add detection of
+	soft-float compilation.
+
+Thu May 14 13:12:18 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* baseboards/txvu-sim.exp: Delete.
+	* baseboards/sky-sim.exp: New file.
+
+Tue Feb 10 12:12:22 1998  Jeffrey A Law  (law@cygnus.com)
+
+        * baseboards/r5900el-sim.exp: Update to use new linker
+        script file.
+
+Tue Feb 10 12:12:22 1998  Jeffrey A Law  (law@cygnus.com)
+
+        * baseboards/r5900el-sim.exp: Update to use new linker
+        script file.
+
+Wed Jan 28 15:21:07 1998  Doug Evans  <devans@seba.cygnus.com>
+
+	* baseboards/dvp-sim.exp: New file.
+
+Mon Jan  5 15:21:07 1998  Doug Evans  <devans@seba.cygnus.com>
+
+	* baseboards/txvu-sim.exp: New file.
+
+Wed Feb 26 15:52:05 1997  Gavin Koch  <gavin@cygnus.com>
+
+	* baseboards/r5900-sim.exp: added.
+Sat Mar  8 12:01:04 1997  Bob Manson  <manson@charmed.cygnus.com>
+
+	* baseboards/r5900el-sim.exp: Use the standard mips-sim
+	base config.

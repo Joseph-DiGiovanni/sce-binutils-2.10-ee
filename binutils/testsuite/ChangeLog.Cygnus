@@ -1,0 +1,24 @@
+2000-05-02  Nick Clifton  <nickc@cygnus.com>
+
+	* binutils-all/readelf.exp: Fix typo.
+
+2000-04-26  Jerry Quinn <jquinn@nortelnetworks.com>
+
+	* binutils-all/hppa/freg.s:  New file.
+	* binutils-all/hppa/objdump.exp:  Add freg.s test.
+
+2000-03-13  Nick Clifton  <nickc@cygnus.com>
+
+	* binutils-all/readelf.s: Fix testsuite failures.
+	* binutils-all/readelf.ss: Fix testsuite failures.
+
+2000-01-09  Nick Clifton  <nickc@cygnus.com>
+
+	* binutils-all/readelf.wi: Remove path dependency in test of
+	compile_unit debug info.
+
+1999-12-17  Timothy Wall <twall@cygnus.com>
+
+        * binutils-all/objdump.exp: change expected section sizes for c54x
+
+

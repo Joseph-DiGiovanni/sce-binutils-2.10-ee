@@ -1,0 +1,1345 @@
+2000-10-06  Bernd Schmidt  <bernds@redhat.co.uk>
+
+	* config/tc-dvp.c (assemble_vu): When setting value of
+	last_label_seen2, use symbol_set_value rather than S_SET_VALUE.
+
+	Bring over patches from the old sony branch, with some modifications:
+	2000-08-24   Chandrakala Chavva    <cchavva@redhat.com>
+	* config/tc-dvp.c (record_LIW): Treat only local labels, not the labels
+	starting with 'L', inside mpg and .endmpg as normal labels
+
+	2000-07-31   Chandrakala Chavva    <cchavva@redhat.com>
+	* config/tc-dvp.c (look_for_resource_hazards): Fix typo, use
+	correct array element.
+
+	2000-06-29   Chandrakala Chavva    <cchavva@redhat.com>
+	* config/tc-dvp.c : New static variable local_label_seen.
+	* config/tc-dvp.c (assemble_vu) : Treat local labels inside mpg and 
+	.endmpg as normal labels.
+	* config/tc-dvp.c (record_LIW) : Initialize local_label_seen.
+
+	2000-06-21   Chandrakala Chavva    <cchavva@redhat.com>
+	* config/tc-dvp.c (record_LIW): Issue warning message if an instruction
+	which 'E' is set, is placed in 'E' bit delay slot.
+
+	2000-05-05   Chandrakala Chavva    <cchavva@cygnus.com>
+	* config/tc-dvp.c (record_LIW): New function.
+	(store_label): New function.
+	(check_next_is_branch): New_function
+	(look_for_resource_hazards): New function.
+	Added all the above function to make assembler understand flow
+	of a program and depending on the flow, issue warning messages
+	on pipeline stalls due to resource hazards.      
+
+	* config/tc-dvp.h (TC_SYMFIELD_TYPE): Define to unsigned int.
+	
+	Fix a few warnings:
+	* config/tc-dvp.c (assemble_dma): Remove unused variable "len".
+	(assemble_one_insn): Remove unuse variable "i".
+	(md_estimate_size_before_relax, md_convert_frag, tc_gen_reloc,
+	parse_float, check_nloop, parse_dma_addr_autocount, insert_mpg_marker,
+	insert_unpack_marker, insert_operand, s_dmadata, s_enddmadata,
+	s_dmapackvif, s_endgif, s_vu): Mark some parameters as unused.
+
+2000-09-01  Chandrakala Chavva  <cchavva@redhat.com>
+
+	* as.c: New option OPTION_TARGET_HELP. Prints all target specific
+	options.
+
+2000-08-27  Nick Clifton  <nickc@redhat.com>
+
+	* doc/as.texinfo: Add blanks lines after @end directives inside an
+	@menu construct, to work around bug in older texinfo
+	implementations.
+
+2000-08-16  Eric Christopher  <echristo@cygnus.com>
+
+	* write.c: Define TC_LINKRELAX_FIXUP if not previously
+	defined.
+
+2000-08-15  Eric Christopher  <echristo@cygnus.com>
+
+	* config/tc-mn10300.c: (md_apply_fix): New function.
+	(mn10300_force_relocation): New function.
+	(mn10300_fix_adjustable): New function.
+	* config/tc-mn10300.h: (TC_FORCE_RELOCATION): Define
+	(TC_HANDLES_FX_DONE): Define
+	(obj_fix_adjustable): Define
+	(MD_APPLY_FIX3): Define
+	(TC_LINKRELAX_FIXUP): Define
+	* write.c:(fixup_segment) Use TC_LINKRELAX_FIXUP.
+
+2000-08-14  Will Cohen  <wcohen@redhat.com>
+
+	* config/tc-sh.h (DWARF2_LINE_MIN_INSN_LENGTH): Defined.
+
+2000-08-09  William Cohen  <wcohen@redhat.com>
+
+	* config/tc-sh.c (md_assemble): Changed so debug_type
+	test performed for ppi_assemble
+	* config/tc-sh.c: Included dwarf2dbg.h.
+	(debug_line): Defined.
+	(md_assemble): Generates dwarf2 line info.
+	(sh_finalize): New function.  Finalize dwarf2 info.
+	(assemble_ppi): Returns size of code generated.
+	(build_Mytes): Returns size of code generated.
+	(md_pseudo_table): Added "file" and "loc" psuedo ops.
+	* config/tc-sh.h (md_end): Defined.
+	(sh_finalize): Declared.
+
+2000-08-08  Frank Ch. Eigler  <fche@redhat.com>
+
+	* config/tc-mips (validate_mips_insn): Use "@" operand flag to treat
+	redundant/explicit "INSN.w ARGS" instructions.
+
+2000-08-04  Nick Clifton  <nickc@cygnus.com>
+
+	* doc/as.texinfo (Pseudo Ops): Update to include descriptions
+	of .popsection, .previous, .pushsection, .subsection,
+	.version, .vtable_entry, .vtable_inherit and .weak.
+
+2000-08-03  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-mips.c (mips_comment_chars): Restore definition.
+	(md_parse_option): Use mips_comment_chars for OPTION_SEMICOLON.
+
+	* config/tc-mips.h (tc_comment_chars): Restore defintion.
+	
+2000-07-20  Gavin Romig-Koch  <gavin@cygnus.com>
+
+	* config/tc-mips.c (mips_ip): Correctly advance the string pointer.
+
+2000-07-04  Ron Unrau  <runrau@redhat.com>
+ 	
+	* config/tc-dvp.c: add a bunch of new VU/VIF related pseudo-ops
+	* config/ee-reg.c: new file
+	* config/tc-mips.c: define tc_comment_chars to support --semicomm
+	* config/tc-mips.c: add OPTION_SEMICOMM
+
+2000-06-24  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-arm.c (s_thumb_func): Switch to thumb mode as well.
+	* doc/c-arm.texi: Document new behaviour of .thumb_func pseudo
+	op.
+
+2000-06-16  Timothy Wall  <twall@redhat.com>
+
+	* config/tc-ia64.c (note_register_values): Moved register clearing
+	here in case of branch, instead of in update_dependencies, which
+	was prematurely clearing mutexes.
+
+2000-05-04  Catherine Moore  <clm@cygnus.com>
+
+	* config/tc-dvp.c (s_endmpg): Add missing return.
+
+2000-05-03  Ben Elliston  <bje@redhat.com>
+
+	* as.c (gas_cgen_begin): Prototype to eliminate a GCC warning.
+
+2000-05-01  Catherine Moore  <clm@cygnus.com>
+
+	* config/tc-dvp.c (s_endmpg): Don't crash if -no-dma-vif option
+	is specified.
+
+Wed Apr 12 13:26:38 2000  Donald Lindsay <dlindsay@cygnus.com>
+
+	* config/tc-d10v.c (write_2_short): check the new ALONE
+	attribute, instead of BRANCH_LINK attribute, when deciding
+	if should pack  short instruction alongside a NOP.
+
+2000-04-13  Nick Clifton  <nickc@cygnus.com>
+
+	* config/obj-elf.c (elf_format_ops): Remove spurious extra fields
+	introduced by previous delta.
+
+2000-02-19  Michael Meissner  <meissner@redhat.com>
+
+	* config/tc-d30v.c (parallel_ok): Use FLAG_NOT_WITH_ADDSUBppp to
+	determine if an instruction can be used in parallel with an ADDppp
+	or SUBppp instruction.
+
+2000-02-14  Andrew Haley  <aph@cygnus.com>
+
+	* app.c (do_scrub_chars): When in State 10, treat backslash
+	characters in the same way as as symbol characters.
+
+Thu Feb 10 14:35:08 2000  Donald Lindsay  <dlindsay@hound.cygnus.com>
+
+	* config/tc-m32r.c (m32r_fix_adjustable): Removed test that returned
+	zero for external symbols. This fixes a bug whereby symbols were
+	relative to front of struct, but had offset values equal to the 
+	distance to the front of the dsect.
+
+2000-01-07  Clinton Popetz  <cpopetz@cygnus.com>
+
+	* config/tc-mips.c (mips_do_align): New function.
+	* config/tc-mips.h (md_do_align): Define.
+
+1999-10-15  Benjamin Kosnik  <bkoz@unworthy.cygnus.com>
+	    Ulrich Drepper <drepper@cygnus.com>
+	
+	* configure.in: Add UnixWare support, making sure that elf is used
+	instead of coff.
+	* configure: Regenerate.
+
+Mon Oct 18 18:11:10 MDT 1999	Diego Novillo <dnovillo@cygnus.com>
+
+	* tc_d10v.c (find_opcode): Allow ATSIGN to match expressions of the
+	form @abs16, @(abs16) and @(abs16 + imm).
+
+Tue Sep 28 18:10:53 PDT 1999    Diego Novillo <dnovillo@cygnus.com>
+
+	* config/tc-d30v.c (CHAR_BIT): Define.
+	(check_range): Fix bit operations to support integers bigger than
+	32 bits.
+
+Wed Sep  8 19:01:12 MDT 1999	Diego Novillo <dnovillo@cygnus.com>
+
+	* config/tc-d10v.c (check_range): Check range for RESTRICTED_NUM3
+	operands.
+
+1999-08-03  Ian Lance Taylor  <ian@zembu.com>
+
+	* config/tc-mips.c (append_insn): Correct INSN_SYNC test.  From
+	Ralf Baechle <ralf@uni-koblenz.de>.
+
+1999-07-23  Nick Clifton  <nickc@cygnus.com>
+
+	* config/obj-coff.c: Change uses of bsym to use symbol_get_bfdsym
+	instead. 
+	* config/tc-ppc.c (md_assemble): Likewise.
+
+1999-07-20  Nick Clifton  <nickc@cygnus.com>
+  
+	* config/tc-mn10300.c (tc_gen_reloc): Use symbol_get_bfdsym to
+	get at the symbol, rather than accessing the bsym member.
+
+2000-04-24  Nick Clifton  <nickc@cygnus.com>
+
+
+Tue Apr 18 14:47:20 2000  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (dot_endp): Call ia64_flush_insns after the
+	insn_group_break call.
+
+Tue Apr 18 14:47:20 2000  Andrew MacLeod  <amacleod@cygnus.com>
+
+	* config/tc-ia64.c (dot_endp): Make unwind info segment a 
+	FUNC_SEG_RELATIVE offset.
+	* config/tc-ia64.h (enum unw_record_type): New unwind record types.
+	(struct unw_p_record, unw_b_record, unw_x_record) : New unwind records.
+	(struct unw_r_record, unwind_record): New unwind record structs.
+	* config/tc-ia64.c (struct md): Add unwind record to each insn slot.
+	(enum special_section): Add unwind sections.
+	(special_section_names): Add unwind sections.
+	(unw_rec_list): list of unwind records, and which slot it belongs in.
+	(unwind_prologue, unwlind_list, unwind_tail): New static vars.
+	(current_unwind_entry): New static unwind records for current insn.
+	(proc_start, proc_end, unwind_info): Addresses for unwind info.
+	(personality_routine): Symbol of personailty routine.
+	(output_vbyte_mem): Output a variable number of bytes to an address.
+	(count_output): Count the numb er of bytes which would be output.
+	(output_R1_format, output_R2_format, output_R3_format): New functions
+	to output various IA64 unwind format records.
+	(output_P1_format, output_P2_format, output_P3_format): New.
+	(output_P4_format, output_P5_format, output_P6_format): New.
+	(output_P7_format, output_P8_format, output_P9_format): New.
+	(output_P10_format, output_B1_format, output_B2_format): New.
+	(output_B3_format, output_B4_format): New.
+	(format_a_b_reg): New function to format a_b_reg component.
+	(output_X1_format, output_X2_format, output_X3_format): New.
+	(output_X4_format): New.
+	(alloc_record): New function to allocate an unwind record.
+	(free_record): New function to free an unwind record.
+	(free_list_records): Free all unwind records in a list.
+	(output_prologue): New function to generate a prologue unwimnd record.
+	(output_prologue_gr, output_body): New unwind generation functions.
+	(output_mem_stack_f, output_mem_stack_v, output_psp_gr): New.
+	(output_psp_sprel, output_rp_when, output_rp_gr): New.
+	(output_gr_br, output_rp_psprel, output_rp_sprel): New.
+	(output_pfs_when, output_pfs_gr, output_pfs_psprel): New.
+	(output_pfs_sprel, output_preds_when, output_preds_gr): New.
+	(output_preds_psprel, output_preds_sprel, output_fr_mem): New.
+	(output_frgr_mem, output_gr_gr, output_gr_mem): New.
+	(output_br_mem, output_br_gr, output_spill_base): New.
+	(output_spill_mask, output_unat_when, output_unat_gr): New.
+	(output_unat_psprel, output_unat_sprel, output_lc_when): New.
+	(output_lc_gr, output_lc_psprel, output_lc_sprel): New.
+	(output_fpsr_when, output_fpsr_gr, output_fpsr_psprel): New.
+	(output_fpsr_sprel, output_priunat_when_gr): New.
+	(output_priunat_when_mem, output_priunat_gr): New.
+	(output_priunat_psprel, output_priunat_sprel): New.
+	(output_bsp_when, output_bsp_gr, output_bsp_psprel): New.
+	(output_bsp_sprel, output_bspstore_when, output_bspstore_gr): New.
+	(output_bspstore_psprel, output_bspstore_sprel): New.
+	(output_rnat_when, output_rnat_gr, output_rnat_psprel): New.
+	(output_rnat_sprel, output_epilogue, output_label_state): New.
+	(output_copy_state, output_spill_psprel, output_spill_sprel): New.
+	(output_spill_psprel_p, output_spill_sprel_p, output_spill_reg): New.
+	(output_spill_reg_p): New.
+	(process_one_record): Call correct formatting routine for a record.
+	(process_unw_records): Format all unwind records for a function.
+	(calc_record_size): Calculate all unwind record sizes for a function.
+	(fixup_records): After insns have been generated, resolve unknown
+	values such as instruction slot number and region sizes.
+	(output_unw_records): Generate an unwind descriptor image in memory.
+	(add_unwind_entry): Add an unwind entry in the functions current slot.
+	(dot_fframe, dot_vframe, dot_save, dot_restore): Handle .opcodes.
+	(generate_unwind_image): Generate a ia64 unnwind image in a fragment.
+	(dot_handlerdata, dot_unwentry, dot_altrp, dot_savesp): Handle .opcodes.
+	(dot_savepsp, dot_saveg, dot_savef, dot_save_b): Handle .opcodes.
+	(dot_save_gf, dot_spill, dot_unwabi, dot_personailty): Handle .opcodes.
+	(dot_proc): Initialize unwind info.
+	(dot_body, dot_prologue): Handle .opcodes.
+	(dot_endp): Also generate unwind info.
+	(md_pseudo_table): Add new dot_* functions.
+	(emit_one_bundle): Set slot numbers for any unwind entries.
+	(md_assemble): Add unwind entries for current slot.
+
+Mon Mar 27 17:07:35 2000  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (dot_rot): Add switch statement on type for overflow
+	check.
+
+2000-03-26  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (operand_match): Fix handling of imm17 and imm44
+	operands. 
+
+Fri Mar 24 16:31:03 2000  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (reg_symbol, indirect_reg, dv_sem, operand_match,
+	build_insn, specify_resource, insn_group_break, remove_marked_resource,
+	mark_resources): Add MSR support.
+
+Wed Mar  1 11:52:29 2000  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (md_operand, case '['): Check for register operand.
+
+	* config/tc-ia64.c (ia64_unrecognized_line, case '}'): Check for and
+	accept following '{'.
+
+2000-01-17  Andrew Haley  <aph@cygnus.com>
+
+	* config/tc-mips.c (macro2): Add R5900-only trunc.w.s macro.
+	
+2000-02-22  Catherine Moore  <clm@cygnus.com>
+
+	* config/tc-mips.c OPTION_M7000_HILO_FIX): Redefine.
+        (OPTION_NO_M7000_HILO_FIX): Redefine.
+
+2000-02-17  David Mosberger  <davidm@hpl.hp.com>
+
+	* config/tc-ia64.h (ia64_pcrel_from_section): Declare.
+	(MD_PCREL_FROM_SECTION): Define to expand to ia64_pcrel_from_section.
+	(MD_APPLY_FIX3): Define.
+	* config/tc-ia64.c (operand_match): Write 0x100000000 as
+	(bfd_signed_vma)1 << 32 to avoid constant overflow when
+	compiling on a 32-bit host.
+	(emit_one_bundle): md.slot[first].user_template gets reset
+	to -1 after slot FIRST has been handled.  Improve handling
+	of IA64_OPCODE_LAST flag for M type instructions, put insn
+	in template 5.
+	(md_show_usage): Add option info.
+	(md_assemble): Automatically insert a stop bit in front of
+	instructions that need to be at the beginning of an instruction
+	group.  Also append a stop bit for instructions that need to be
+	at the end of an instruction group.  Complain about predicates
+	on non-predicable insns.
+	(ia64_pcrel_from_section): Round offset down to 16-bit alignment
+	only if inside a code section.
+	(fix_insn): VALUE now passed by value instead of by reference.
+	(md_apply_fix3): New function (replaces md_apply_fix).  Translate
+	PC-relative relocations here instead of in tc_gen_reloc.
+	(tc_gen_reloc): Remove PC-relative relocation translation code.
+
+2000-02-16  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (insn_group_break): Increment i before
+	continuing. 
+
+Tue Feb 15 15:14:42 2000  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (ia64_flush_pending_output): Add comment.
+	(qp_mutex): Move mask calculation inside if statement.
+	(ia64_md_do_align): New.
+	* config/tc-ia64.h (ia64_md_do_align): Declare.
+	(md_do_align): Call ia64_md_do_align.
+
+2000-02-15  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (clear_qp_branch_flag): New.  Break link
+	between conditional branches and resource-marking insns which use
+	the same QP.
+	(note_register_values): Clear QP branch flags when the
+	corresponding PR value is changed.
+	(update_dependencies): Clear marked resources when encountering a
+	conditional branch uses the same QP.
+	(specify_resource): Initialize QP branch flag.
+	(struct rsrc): Add QP branch flag.
+	(insn_group_break): Add qualifiers to more selectively apply
+	the break. 
+	
+2000-02-13  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (qp_mutex): Don't allow a predicate to be mutex
+	with itself.  Don't track p0 or allow it to affect mutex/imply
+	relations. 
+	(specify_resource): Lots of bug fixes based on new tests.
+	
+2000-02-10  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-mcore.c: Remove M340 sanitization.
+	* config/tc-mcore.h: Remove M340 sanitization.
+	
+2000-02-06  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (specify_resource): Fix indexing bug when
+	checking PR operand values.  Fix bug saving multiple instances of
+	PSR bits usage.
+	Add multiple execution path DV checking.
+	(dot_pred_rel): Fix parsing of predicate register ranges.
+	Added "path" attribute to DV resources to distinguish between
+	multiple execution paths.  DV checking now checks all
+	straight-line execution paths for a given instruction group,
+	with one path starting at each label subsequent to the start
+	of the insn group. 
+	(data/instruction_serialization): New.  Adjust dependencies
+	appropriately when encountering srlz.[id].
+	(remove_hazards): New, extract function from
+	check_dependencies.  Jam srlz.[di] instructions into the
+	stream if needed, surrounded by appropriate stops.
+	
+2000-02-04  Timothy Wall  <twall@cygnus.com>
+
+	* listing.c (print_lines): Revert incomplete listing modification
+	  change. 
+
+2000-02-03  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (specify_resource): Fixed bug preventing
+	  addition of second predicate register as a used resource.
+	  Handle new RSE resource specs.  Handle notes from updated DV
+	  tables.  Dynamically look up register values where possible.
+	  (note_register_values): Handle mutexes/implies and
+	  exceptions for various types of compare insns.  Clean up
+	  logic for clarity and to reduce string comparisons.
+	  (add_qp_imply): Add mutex relations implied by imply relations.
+	  (clear_qp_implies, clear_qp_mutex): New, adapted from
+	  clear_qp_relations to have more control as to what is being cleared.
+	  (ia64_frob_label): clear register values when a global label or
+	  label marked as an entry is encountered.
+	  (dot_entry): New function.
+	  (dot_pred_rel): Implement safe_across_calls.  Consolidate
+	  register parsing code.
+	  (is_conditional_branch): Note brl insns, too.
+	  (remove_dependency): New.  Abstracted functionality to aid in
+	  debugging. 
+	
+2000-02-01  Timothy Wall  <twall@cygnus.com>
+
+	* stabs.c (generate_asm_file): remove GNU C extension and use
+	  xmalloc instead for temporary char buffer.
+
+2000-01-25  Nick Clifton  <nickc@cygnus.com>
+
+	* as.c (perform_an_assembly_pass): Add a call to
+	gas_cgen_begin() if using cgen.
+
+	* cgen.c (gas_cgen_begin): New function: Perform any gas
+	specific cgen initialisation.  Currently used to initialise
+	the CGEN_FLAG_SIGNED_OVERFLOW_OK bit.
+
+	* cgen.h: Add prototype for gas_cgen_begin().
+
+Mon Jan 24 17:58:37 2000  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (specify_resource, case IA64_RS_AR_UNAT):
+	Check for and handle mov =AR and mov AR= instructions
+
+2000-01-05  Michael Chastain  <chastain@cygnus.com>
+
+	* symbols.c (resolve_symbol_value): use OCTETS_PER_BYTE rather
+	than bfd_octets_per_byte.
+
+2000-01-05  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (check_dependencies): emit warnings for code that
+	  isn't finished yet.
+
+2000-01-03  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c: implement DV hint directives (.pred.rel,
+	.reg.val, .mem.offset); distinguish between potential and
+	definite DVs.  Handle directives to change DV handling mode
+	(default is still no DV checking).  Emit warnings around
+	mode/syntax conflicts.
+
+1999-12-30  Nick Clifton  <nickc@cygnus.com>
+
+	* Makefile.am: Add te-wince-pe.h dependency.
+	* Makefile.in: Regenerate.
+	* configure.in: Add arm-wince-pe target.
+	* configure: Regenerate.
+	* config/tc-arm.c: Add arm-wince-pe specific reloc generation
+	code, dependent upon defintion of TE_WINCE.
+	* config/te-wince-pe.h: New file: Define TE_WINCE.
+
+1999-12-15  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (note_register_values): keep track of GR values
+	for use when checking indirect register usage.
+
+1999-12-11  Timothy Wall  <twall@cygnus.com>
+
+       * config/tc-ia64.c (md_parse_option): -x option enables DV
+       checking.  -x debug provides more info.
+       (check_dv): split separate tasks out into their
+       own functions.  Added PR[qp] mutexes.  Implemented remaining
+       special case dependencies.
+       (specify_resource): Give inservice, cfm, gr0, and pr63 their own
+       resource specifier enum to avoid string compares.  ARX and CRX
+       resource specifiers changed to return their specific register
+       numbers instead of NONSPECIFIC.
+
+1999-12-06  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (specify_resource): make PR% only cover PR1-62,
+	not 63.  Make sure all shifted values are wide enough.
+	(check_dv): always call resources_match, even if the resource is
+	NONSPECIFIC, since resources_match may indicate that the given
+	insn does not actually use the resource.
+
+1999-12-04  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (check_dv): further stabilize dependency
+	checking.  Actual dependency lists are now associated with
+	completers rather than main_table opcode patterns.
+
+1999-11-21  Timothy Wall  <twall@cygnus.com>
+
+	* config/tc-ia64.c (check_dv): dependency violation checking
+
+1999-11-18  Kevin Buettner  <kevinb@cygnus.com>
+
+	* config/tc-ia64.c (emit_one_bundle): Use 1 as the slot multiplier
+	instead of 4.
+	* config/tc-ia64.h (DWARF2_LINE_MIN_INSN_LENGTH): Define.
+
+1999-11-13  Richard Henderson  <rth@cygnus.com>
+
+	* config/tc-ia64.c (operand_match): Return success immedately
+	after creating a relocation.
+
+CYGNUS LOCAL gavin
+1999-11-11  Gavin Romig-Koch  <gavin@cygnus.com>
+
+	* config/tc-mips.c (mips_ip): Remove 'float reg should be even'
+	warning for mips32.
+
+END CYGNUS LOCAL
+Fri Oct 29 17:59:19 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.h (ELF_TC_SPECIAL_SECTIONS): Add unwind sections.
+
+Mon Oct 11 17:35:15 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (md_begin): Initialize FUNC_SEG_RELATIVE entry of
+	pseudo_func array.
+
+1999-09-27  David Mosberger  <davidm@hpl.hp.com>
+
+	* config/tc-ia64.c (match): New function from old MATCH macro.
+	(md_begin): Use it.
+
+Wed Sep 22 09:38:52 1999  Jeffrey A Law  (law@cygnus.com)
+
+	* as.h: Avoid ANSI-isms in error OCTETS_PER_BYTE check.
+	* cond.c (s_elseif): Avoid ANSI-isms.
+	* read.c (insert_line): Likewise.
+
+1999-09-13  Tim Wall <twall@tiac.net>
+
+	* read.c: subtract OCTETS_PER_BYTE_POWER from octet power
+	  passed to record_alignment.   This converts the power of two
+	  from octets to bytes.
+	* config/obj-coff.c: adjust alignment power from octets to bytes
+	* expr.c: removed incorrectly placed NUMBERS_WITH_SUFFIX
+	  conditional; we want octal radix when a zero prefix is
+	  encountered. 
+	* as.h: add OCTETS_PER_BYTE_POWER, since that's more useful
+	  when talking about alignments
+	* listing.c: adjust section address by OCTETS_PER_BYTE; rename
+	  several byte_xxx to octet_xxx for clarity.
+	* doc/c-tic54x.texi: NEW documentation for TIC54x port
+	* doc/Makefile.in/.am: add new documentation
+	* doc/as.texinfo: add tic54x options documentation
+	* doc/all.texinfo: add tic54x
+	* doc/internals.texi: add docs for TC_START_LABEL_WITHOUT_COLON
+	* config/tc-tic54x.h: set listing word size.  set
+	  OCTETS_PER_BYTE_POWER. 
+	* config/tc-tic54x.c: clean up operand parsing,  removed
+	  unused cmd-line options.  fix up blocking.  pack .space/.bes
+	  directives.  fix up .sect/.usect.  various
+	  alignment/allocation fixes.  math builtins fixes.
+	  (md_parse_option): allow different COFF version output, set
+	  addressing mode
+
+Thu Sep  9 15:57:03 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* doc/as.texinfo: Add blank lines after @c in @menu.
+
+Tue Sep  7 19:22:18 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (dot_endp): Only modify PREV_SLOT if
+	md.num_slots_in_use is non-zero.
+	(ia64_end_of_source, ia64_start_line): Likewise.
+	(emit_one_bundle): Add ??? comment to template switching code.
+	
+Mon Aug 30 02:05:28 1999  Jeffrey A Law  (law@cygnus.com)
+
+	* configure.in (hppa-*-hpux11*): Build 64bit tools for "wide" aware
+	versions of hpux11.  Remove old --with-elf hack.
+	* configure: Rebuilt.
+
+1999-08-29  Doug Evans  <devans@casey.cygnus.com>
+
+	* config/tc-m32r.c (md_parse_option): Call as_bad instead of fprintf.
+
+1999-08-23  Tim Wall <twall@tiac.net>
+
+	* config/tc-tic54x.c: 23-bit relocations
+	* app.c: added KEEP_WHITE_AROUND_COLON to protect whitespace
+	  on either side of a colon.  tic54x (and other TI COFF
+	  targets) use colons to delimit forced substition of symbols
+	  added option DOUBLEBAR_PARALLEL to avoid stripping
+	  whitespace from parallel instructions.
+	* gasp.c: add empty argument for returned macro info
+	* input-scrub.c: skip macro/conditional nest checking if the
+	  sb says to do so.  This is used so that .if lines can
+	  contain symbols that get string-substituted (as opposed to
+	  symbols that are simply evaluated based on the symbol table).
+	  Make sure from_sb gets the same flag when the line
+	  substitution sb is added to it.
+	* read.h: add prototypes
+	* read.c: call macro_start/info/end to give greater access to
+ 	  macro processing status; insert_line() function makes it
+	  easy to do line-by-line substitution.
+	* sb.h: added field to indicate that the sb should not be
+	  checked as if it were an included macro
+	* sb.c: initialize no_macro_check field  
+	* doc/internal.texi: add docs for preprocessor options,
+	  md_macro_start/end/info 
+
+1999-08-20  Doug Evans  <devans@casey.cygnus.com>
+
+	* config/tc-dvp.c (vuoverlay_section_p): New function.
+	(md_apply_fix3): Recognize labels in vu space being used for the
+	mpg location arg.
+
+1999-07-31  Tim Wall <twall@cygnus.com>
+
+	General changes allow targets with other than one octet per
+	byte to be handled cleanly.
+
+	* Makefile.am: new tic54x target
+	* Makefile.in: regenerated
+	* as.h: Add default value for OCTETS_PER_BYTE
+	* cond.c: Add elseif handling (moved to config/tc-tic54x.c)
+	* config*: new tic54x target
+	* expr.c: allow numbers with suffixes (expanded)
+	  e.g. 0101010b, 757Q, 0F1ACH
+	* frags.c: adjust frag address w/OCTETS_PER_BYTE
+	* read.[ch]: extract generic portion of looping
+	* symbols.c: adjust frag address w/OCTETS_PER_BYTE
+	* config/obj-coff.c: use OCTETS_PER_BYTE to fix up
+	  frag address in coff_frob_symbol; needed to convert the frag
+	  address from an octet offset to a target byte offset.
+	* config/obj-coff.h: add TC_TIC54X handling
+	* config/tc-tic54x.[ch]: NEW tic54x assembly
+
+1999-07-15  Richard Henderson  <rth@cygnus.com>
+
+	* config/tc-ia64.c (enum reloc_func): Purge TP, add LTV relocs.
+	(pseudo_func): Likewise.
+	(md_begin): Likewise.
+	(md_operand): Likewise.
+	(ia64_gen_real_reloc_type): Likewise.  Add missing cases.
+	(ia64_force_relocation): Add missing cases.
+	(ia64_validate_fix): Likewise.
+	(tc_gen_reloc): Change DIR to PCREL if needed.
+
+Thu Jul 15 19:20:20 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (operand_match): Add support for IA64_OPND_IMM8U4,
+	IA64_OPND_IMM8M1U4, IA64_OPND_IMM8M1U8.
+	(build_insn): Handle O_big values for IA64_OPND_IMM8M1U8.
+	
+1999-07-14  Richard Henderson  <rth@cygnus.com>
+
+	* config/tc-ia64.h (ELF_TC_SPECIAL_SECTIONS): Add SHF_IA_64_SHORT
+	for sbss and sdata.
+	(md_elf_section_flags): Define.
+	* config/tc-ia64.c (ia64_elf_section_flags): New function.
+
+Tue Jun 29 18:51:13 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (ar): Add fcr, eflag, csd, ssd, cflg, fsr, fir, fdr.
+
+Mon Jun 28 09:54:12 1999  Jeffrey A Law  (law@cygnus.com)
+
+	* configure.in (hpux11): If --with-elf, then default to ELF
+	objects instead of SOM.
+	* configure: Rebuilt.
+
+Tue Jun 22 11:43:59 1999  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.h (md_start_line_hook): Define.
+	(dvp_start_line_hook): Declare.
+	* config/tc-dvp.c (last_label_seen): New static global.
+	(assemble_dma): Automagically align immediately preceding label
+	if there is one.
+	(assemble_gif,assemble_vu): Ditto.
+	(dvp_start_line_hook): New function.
+	(dvp_frob_label): Set last_label_seen.
+
+1999-06-18  Bob Manson  <manson@charmed.cygnus.com>
+
+	* config/tc-ia64.c (operand_match, case IA64_OPND_IMMU64):
+	Always set the fixup code.
+
+1999-06-21  Richard Henderson  <rth@cygnus.com>
+
+	* config/tc-ia64.c (ia64_flush_insns): Adjust for symbol changes.
+	(dot_proc, emit_one_bundle, tc_gen_reloc): Likewise.
+	(ia64_fix_adjustable): Don't adjust externals, or weak;
+	adjust @gprel, @pltoff, @secrel.
+
+1999-06-18  Bob Manson  <manson@charmed.cygnus.com>
+
+	* config/tc-ia64.c (operand_match): Allow subtraction of two
+ 	symbols for immediate operand arguments.  Only reset the
+ 	expression operator if it's O_pseudo_fixup.
+
+1999-06-17  Bob Manson  <manson@charmed.cygnus.com>
+
+	* config/tc-ia64.c (O_pseudo_fixup): Define.
+	(ia64_gen_real_reloc_type): New function.
+	(ia64_validate_fix): Only do validation of the relocation.
+	(ia64_fix_adjustable): Check for the real relocation type, not the
+	pseudo relocation.
+	
+1999-06-14  Richard Henderson  <rth@cygnus.com>
+
+	* config/tc-ia64.c (cr): Undo last change.
+
+1999-06-11  Richard Henderson  <rth@cygnus.com>
+
+	* config/tc-ia64.c (cr): Match table to Intel docs.
+
+1999-06-11  Bob Manson  <manson@charmed.cygnus.com>
+
+	* config/tc-ia64.c (md_assemble): Use correct test when searching
+	for compatible instruction.
+
+1999-06-10  Bob Manson  <manson@charmed.cygnus.com>
+
+	* config/tc-ia64.c (parse_operands): Make a copy of the
+ 	instruction mnemonic, as we might potentially free it.
+	(build_insn): Only check for up to 5 operands.
+	(emit_one_bundle): Treat IA64_OPCODE_SLOT2 the same as
+	IA64_OPCODE_LAST, at least for now.
+
+1999-06-10  Richard Henderson  <rth@cygnus.com>
+
+	* config/tc-ia64.c (indirect_reg): Add CPUID alias.
+	(ar_is_in_integer_unit): Add 112..127.
+
+1999-06-10  Bob Manson  <manson@charmed.cygnus.com>
+
+	* config/tc-ia64.c: Remove dynamic opcode table; they are now
+	part of the normal opcode tables.  Change calls to snprintf ()
+	to sprintf ().  Use ia64_find_opcode () et al, instead of
+	doing hash lookups.
+ 	(md struct): Remove opcode_hash field.
+	(add_opcode_table): Deleted.
+
+1999-06-09  Richard Henderson  <rth@cygnus.com>
+
+	* config/tc-ia64.c (md_shortopts): Add "M:".
+	(md_parse_option): Handle it.
+	(md_begin): Default to abi64.
+
+1999-06-09  Jim Wilson  <wilson@cygnus.com>
+
+	* config/tc-ia64.c (md_shortopts): Add "N:".
+
+1999-06-06  Richard Henderson  <rth@cygnus.com>
+
+	* config/tc-ia64.c (dynamic_opcodes): Null terminate.
+
+1999-06-05  Richard Henderson  <rth@cygnus.com>
+
+	* expr.c (operand): Revert last change.
+
+	* config/tc-ia64.c (*): Convert to K&R + prototypes.
+	(emit_one_bundle): Kill unused variables.
+	(ia64_flush_pending_output): Likewise.
+	(ia64_canonicalize_symbol_name): New function.
+	* config/tc-ia64.h (LEX_QM, LEX_HASH): Define.
+	(tc_canonicalize_symbol_name): Define.
+
+	* config/tc-ia64.c (md_parse_option): Recognize and ignore
+	Intel's assembler flags.
+
+1999-06-03  David Mosberger  <davidm@hpl.hp.com>
+
+	* Makefile.am: Add ia64.
+	* configure.in: Likewise.
+	* config/tc-ia64.c, config/tc-ia64.h: New files.
+	
+	* app.c (do_scrub_chars): Conditionally handle // comments.
+	* expr.c (operand): Diddle # for symbols.
+	(expr): Add md_optimize_expr hook.
+
+1999-05-27  Gavin Romig-Koch  <gavin@cygnus.com>
+
+	* config/tc-mips.c (md_begin): For "PE", refuse non-zero -G values.
+
+1999-05-27  DJ Delorie  <dj@cygnus.com>
+
+	* config/tc-mips.c (md_apply_fix): add BFD_RELOC_RVA
+
+1999-05-26  DJ Delorie  <dj@cygnus.com>
+
+	* configure: add em=pe for mips-pe, switch to coff objects
+	* config/obj-coff.h: add defines for sh-pe and mips-pe
+	* config/tc-mips.c: support pe-mips as coff
+	* config/tc-mips.h: ditto
+	
+Wed May 19 18:48:08 1999  Bob Manson  <manson@charmed.cygnus.com>
+
+	* config/tc-mips.c (mips_ip): Handle negative values correctly for
+	'0' operand.
+
+1999-05-11  DJ Delorie  <dj@cygnus.com>
+	
+	* configure.in, configure: support sh-pe and mips-pe (Windows CE)
+	* config/obj-coff.h (TC_SH): ditto (sh-pe TARGET_FORMAT)
+	* config/tc-sh.c (md_begin): force little endian for Windows CE
+	(tc_crawl_symbol_chain): don't build if bfd-assembler
+	* config/tc-sh.h: fix alignment if Windows/CE
+
+1999-02-25  Doug Evans  <devans@casey.cygnus.com>
+
+	* config/tc-m32r.c (OPERAND_IS_COND_BIT): s/hw->type/hw_type/.
+	(first_writes_to_seconds_operands): Ditto.
+
+Wed Feb 10 16:53:26 1999  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.h (tc_symbol_chars): Define.
+
+Fri Feb  5 19:25:50 1999  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-m32r.c (assemble_two_insns): Always call fill_insn.
+
+1999-01-06  Doug Evans  <devans@casey.cygnus.com>
+
+	* config/tc-m32r.c (OPERAND_IS_COND_BIT): Add check for psw.
+
+Wed Dec  9 17:06:48 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	Thu Nov 19 16:57:01 EST 1998  Frank Ch. Eigler <fche@cygnus.com>
+
+	* config/tc-mips.c (append_insn): Don't move INSN_SYNC
+	instructions into delay slot.
+
+	Tue Oct 13 14:06:18 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.h (md_end): Define.
+	* config/tc-dvp.c (dvp_end): New function.
+
+Wed Dec  9 12:29:23 1998  Jeffrey A Law  (law@cygnus.com)
+
+	* config/tc-mips.c (gpr_interlocks): The r5900 always has
+	gpr interlocks.
+
+Mon Sep 21 13:08:01 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (md_begin): Set st_other field of mpgloc_sym.
+	(assemble_vif,create_vuoverlay_section,s_endmpg,s_vu): Ditto.
+
+Tue Sep 15 17:04:43 EDT 1998  Jim Lemke  <jlemke@cygnus.com>
+
+	* config/tc-dvp.c (parse_float): Strtol() will not convert
+	0xFfffFfff properly, it returns 0x7fffFfff.
+	Changed to use strtoul() which does work properly.
+
+Mon Sep 14 22:28:24 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (parse_float): Support 0fNNN.
+	(tc_gen_reloc): Don't crash if given a pc-relative reloc for .word,
+	just signal an error.
+
+Wed Jul 22 17:39:28 1998  Frank Ch. Eigler  <fche@cygnus.com>
+
+	* config/tc-dvp.c (parse_float): Accept 0xhex constants
+	also for VU LOI operand.
+
+Mon Jun 22 11:08:07 1998  Frank Ch. Eigler  <fche@cygnus.com>
+
+	* config/tc-mips.c (mips_ip): Allow VU vi and vf registers
+	to be named with a `$' prefix.  Likewise, allow CFC2/CTC2 to
+	refer to "$viNN" registers.
+
+Fri Jun 19 19:56:50 1998  Jeffrey A Law  (law@cygnus.com)
+
+	* config/tc-mips.c (hilo_interlocks): Check mips_5900, not
+	mips_cpu == 5900.
+
+Fri Jun 19 00:04:26 1998  Doug Evans  <devans@seba.cygnus.com>
+
+	* config/tc-dvp.c (md_apply_fix3): Handle new relocs
+	BFD_RELOC_MIPS_DVP_11_S4, BFD_RELOC_MIPS_DVP_U15_S3.
+
+Fri Jun 12 12:46:57 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (create_vuoverlay_section): Don't set a non-zero
+	section vma.
+
+Tue Jun  9 12:20:44 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (assemble_vu): Print better error message if
+	lower insn is missing.
+
+Mon Jun  8 15:41:43 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (dvp_relax_frag): Adjust target address by stretch.
+
+Wed Jun  3 10:26:04 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (md_begin): Change alignment of .DVP.ovlytab to 4.
+	(create_vuoverlay_section): Entries are 4 bytes not 8.
+
+Mon Jun  1 17:04:56 1998  Jeffrey A Law  (law@cygnus.com)
+
+	* config/tc-mips.c (hilo_interlocks): The r5900 has HILO interlocks.
+
+Thu May 28 16:23:08 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.h (ELF_TC_SPECIAL_SECTIONS): Add .vuoverlay_table.
+	(dvp_frob_file): Declare.
+	(tc_frob_file): Define.
+	(VUOVERLAY_SECTION_PREFIX,VUOVERLAY_TABLE_SECTION_NAME): New macros.
+	* config/tc-dvp.c (VUOVERLAY_START_PREFIX): New macro.
+	(vuoverlay_section_name,create_vuoverlay_section): New functions.
+	(vuoverlay_section,vuoverlay_table_section): New static globals.
+	(ovlysym_table): New static global.
+	(md_begin): Create .vuoverlay_table section.
+	(assemble_vif): Call create_vuoverlay_section for each mpg.
+	(dvp_frob_label): Record vu labels in ovlysym_table for later
+	movement from absolute section to their overlay section.
+	(dvp_frob_file): New function.
+	(md_apply_fix3): For 8/16/32/64 bit relocs, only process if fx_done.
+
+Fri May 22 11:47:01 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (assemble_one_insn): Parse suffix operands
+	even when missing in input string.
+
+Mon May 18 11:49:04 1998  Jeffrey A Law  (law@cygnus.com)
+
+	* config/tc-mips.c (validate_mips_insn): Handle ';' opcode completer.
+	(mips_ip): Likewise.
+
+Mon May 18 12:37:38 1998  Frank Ch. Eigler  <fche@cygnus.com>
+
+	* config/tc-mips.c (macro): For R5900, use "B" operand format for
+ 	"break" instructions generated in macro (div etc.) instructions.
+
+Mon May 11 12:48:33 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (md_begin): Set type of output file to mips:r5900.
+
+Wed May  6 16:26:57 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c: Delete inclusion of "sysdep.h".
+
+Mon Apr 27 12:07:33 1998  Doug Evans  <devans@seba.cygnus.com>
+
+	* config/tc-m32r.c (assemble_parallel_insn): No need to try
+	non-relaxable variant any more.  Simplify test for nop insn.
+	(md_assemble): Only scan operands if m32rx.  Set orig_insn in case
+	scan of operands yields an insn different from original (e.g. a macro).
+	Fix call to can_make_parallel.
+
+Thu Apr 23 11:09:34 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (dvp_frob_label): Don't emit _$ versions of
+	local labels ($ prefix).
+
+Mon Apr 20 12:49:33 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (VU_LABEL_PREFIX): Make "_$".
+
+Thu Apr 16 11:48:18 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (unpackloc_sym): Delete.  All uses deleted.
+	(vif_insn_type): New function.
+	(md_apply_fix3): Don't validate user specified length if unpack insn
+	and wl > cl.
+
+Wed Apr 15 10:35:59 1998  Frank Ch. Eigler <fche@cygnus.com>
+ 
+	* config/tc-mips.c (mips_ip): Specs changed for
+	VCALLMSR instruction.
+ 
+Wed Apr 15 07:06:04 1998  Catherine Moore  <clm@cygnus.com>
+ 
+	* config/tc-mips.c (hilo_interlocks): Remove VR5400.
+ 
+Mon Apr 13 12:18:53 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (md_apply_fix3): Mark fixup for mpg loaded vu
+	branch error as being done so we don't try to emit a reloc.
+
+Thu Apr  9 10:29:42 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (VU_LABEL_PREFIX): New macro.
+	(compute_mpgloc): New function.
+	(eval_expr): New arg `cpu'.  All callers updated.
+	(non_vu_insn_seen_p): New static global.
+	(RELAX_{MPG,DIRECT,VU,ENCODE,GROWTH,DONE_}): New macros.
+	(struct dvp_fixup): New member `cpu'.
+	(assemble_one_insn): New args init_fixup_count, fixup_offset.
+	All callers updated.
+	(md_assemble): Set non_vu_insn_seen_p as appropriate.
+	(assemble_vif): Set `cpu' field of fixup.
+	Clean up calls to frag_var.  Recorded mpgloc is now in bytes.
+	(assemble_vu_insn): Delete, contents moved into ...
+	(assemble_vu): ... here.  Don't record fixups until after parsing
+	both upper and lower insns.  If branch insn inside mpg, properly
+	compute target address.
+	(dvp_frob_label): Create copies of vu labels inside mpg's.
+	(dvp_relax_frag): Clean up.
+	(md_convert_frag): Ditto.
+	(md_apply_fix3): Signal error if mpg embedded vu code has branch
+	to undefined label (not currently supported).
+	(eval_expr): New arg `cpu'.  All callers updated.
+	(insert_operand_final): Convert mpgloc from bytes to dwords.
+	(s_endmpg): Use compute_mpgloc to update $.mpgloc.
+	(s_state): If switching to vu state, initialize $.mpgloc.
+Tue Apr  7 12:21:39 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (md_convert_frag): Fix thinko.
+
+Mon Apr  6 17:08:47 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (assemble_vif): Watch for macro insns.
+	0 is a valid length value (= max+1).
+	(install_vif_length): 0 is a valid length value (= max+1).
+
+Fri Apr  3 12:13:03 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (assemble_vif): Put relaxable insns in their
+	own fragment.
+
+Thu Mar 26 13:29:59 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (s_endunpack): Round up to word boundary after
+	we've computed the data length.
+
+Wed Mar 25 13:44:18 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.h (md_estimate_size_before_relax): Delete.
+	(md_convert_frag): Delete.
+	(TC_FIX_TYPE): New fields wl,cl,user_value;
+	* config/tc-dvp.c (insert_mpg_marker): New argument ignore.
+	All callers updated.
+	(insert_unpack_marker): New function.
+	(insert_file): New argument insert_marker_arg.  All callers updated.
+	(gif_user_value): New static local.
+	(vif_data_start,vif_data_end): New static locals.
+	(mpgloc_sym,unpackloc_sym): New static locals.
+	(cur_varlen_frag,cur_varlen_insn,cur_varlen_value): Delete.
+	(cur_opcode,cur_operand): New static locals.
+	(endmpg_caller): New enum.
+	(md_pseudo_table): Pass ENDMPG_USER to s_endmpg.
+	(md_begin): Initialize mpgloc_sym, unpackloc_sym.
+	(dvp_fixup): New members user_value,wl,cl;
+	(assemble_vif): Rewrite.
+	(assemble_gif): Tweak name of data start label.
+	(assemble_one_insn): Allow special parser to punt and call the
+	normal expression parser.  Set cur_opcode,cur_operand for md_operand.
+	(md_operand): Handle '*' value for mpgloc,unpackloc.
+	(md_estimate_size_before_relax): New function.
+	(dvp_relax_frag,md_convert_frag): New functions.
+	(md_pcrel_from_section): Handle end data label for variable length
+	vif insns.
+	(md_apply_fix3): Handle count field for variable length vif insns.
+	Handle address field for mpg,unpack.
+	(eval_expr): Initialize user_value,wl,cl fields of the fixup.
+	(cur_vif_insn_length): Delete.
+	(vif_length_value): New function.
+	(install_vif_length): Don't perform logical->physical conversion here.
+	(s_enddirect,s_endmpg,s_endunpack): Rewrite.
+Mon Mar 23 13:16:22 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (insert_mpg_marker): Update mpgloc.
+
+Sun Mar 22 13:21:01 1998  Jeffrey A Law  (law@cygnus.com)
+
+	* config/tc-mips.c (validate_mips_insn): Handle r5900 operands.
+
+	* config/tc-mips.c (append_insn): Handle BFD_RELOC_MIPS16_S3.
+	(mips_ip): Handle 'O' operand.
+	(md_apply_fix): Handle BFD_RELOC_MIPS16_S3.
+
+Fri Mar 20 09:04:13 1998  Jeffrey A Law  (law@cygnus.com)
+
+	* config/tc-mips.c: Change '%' to '#' in r5900 support.
+
+Thu Mar 19 14:19:27 1998  Jeffrey A Law  (law@cygnus.com)
+
+	* config/tc-mips.c (mips_ip): Handle opcodes which have the form
+	"name.completer" where only the name is actually in the opcode
+	table.  Allow various operands for base register in load/store
+	instructions.  Handle various new argument characters for the
+	cop2/vu0 co-processor.
+
+Wed Mar 18 13:54:04 1998  Frank Ch. Eigler  <fche@cygnus.com>
+
+	* config/tc-dvp.c (s_dmadata): Force 16-byte alignment for ".dmadata"
+	pseudo-op.
+
+Tue Mar 17 10:40:54 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (md_begin): Turn dma/vif packing on by default.
+	(assemble_dma): Only output 8 bytes for actual dma insn if dma/vif
+	packing is enabled.  Emit VIF cpu marker after dma insn.
+
+	* config/tc-dvp.h (TC_START_LABEL): Define.
+	* config/tc-dvp.c (force_mach_label): New function.
+	(md_begin,create_colon_label,s_dmadata): Use it.
+
+	* config/tc-dvp.c (s_enddmadata): Always fill dma data out to 16
+	byte boundary.
+
+Mon Mar 16 10:19:44 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (md_pseudo_table): Make .quad 16 bytes.
+
+Thu Mar 12 16:13:25 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.h (TC_FIX_TYPE,TC_INIT_FIX_DATA): Define.
+	* config/tc-dvp.c (compute_nloop,check_nloop): New functions.
+	(gif_insn_frag_loc): New static global.
+	(assemble_gif): Record frag and location frag of insn.
+	(md_apply_fix3): Validate user specified nloop if we couldn't do
+	it earlier.
+	(s_endgif): Queue fixup to install nloop if we can't compute it here.
+
+Fri Mar  6 11:36:37 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (s_endgif): Fix nloop calc and test.  Warn if
+	insufficient data present.  Fix insertion of computed nloop value.
+	(install_vif_length): Second pass at unpack len calcs.
+	(s_endunpack): Round data up to word boundary.
+	(insert_mpg_marker): New function.
+	(insert_file): New args insert_marker, size.  All callers updated.
+	(assemble_vif): Rewrite varlen insn handling.
+	(assemble_vu): Call insert_mpg_marker when 256th insn reached.
+	(s_enddirect,s_endunpack): Rename arg to internal_p.
+
+Fri Feb 27 10:06:59 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (assemble_vif): Insert cpu type marker before
+	inserted binary files.
+
+Wed Feb 25 11:43:45 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-m32r.c (optimize): New static local.
+	(md_shortopts): Add -O.
+	(md_parse_option): Recognize it.
+	(md_show_usage): Document it.
+	(md_assemble): Don't try to combine insns in parallel if !optimize.
+
+Tue Feb 24 18:03:25 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c (first_writes_to_seconds_operands):
+	Reinitialise b_operands for each pass of the inner loop.
+
+Tue Feb 24 11:01:25 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.h (tc_frob_label): Define.
+	* config/tc-dvp.c (dvp_frob_label): New function.
+	(create_colon_label): New argument `sto'.  All callers updated.
+	(record_mach): New argument `force_next_p'.  All callers updated.
+	(cpu_sto): New function.
+	(UNIQUE_LABEL_PREFIX): New macro.
+	(unique_label): Use it.
+	(assemble_gif): Emit start label before mach label.
+	(s_endgif): Update.  NLOOP is in quadwords for IMAGE mode now.
+
+Mon Feb 23 15:55:12 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (assemble_dma): Do alignment before parsing insn.
+	(setup_dma_autocount): Renamed from setup_autocount.  New argument
+	inline_p.  All callers changed.  Fix word address of count.
+	(parse_dma_addr_autocount): Fix word address of address.
+
+Mon Feb 23 17:24:06 1998  Jim Lemke  <jlemke@cygnus.com>
+
+	* config/obj-elf.c: Take Ian's suggestion, leave .bss etc
+	in special_sections table and add .vubss etc via
+	ELF_TC_SPECIAL_SECTIONS.
+	* config/tc-dvp.h: Likewise.
+
+Fri Feb 20 12:43:02 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (md_assemble): Handle ASM_DIRECT state.
+	(dvp_parse_done): Comment out contents.
+	(s_enddirect,s_endmpg,s_endunpack): Call demand_empty_rest_of_line.
+	(s_state): Handle .vu in included file.
+	(asm_state): New state ASM_GIF.
+	(asm_state_stack): Maintain stack of parsing states.
+	({push,pop,set}_asm_state): New functions.
+	(CUR_ASM_STATE): Renamed from cur_asm_state, all uses updated.
+	(gif_{insn_type,data_name,insn_frag}): New static locals.
+	(md_assemble): Watch for .endgif if in ASM_GIF state.
+	(assemble_gif): Complete.
+	(s_endgif): Complete.
+	(cur_mach): New static local.
+	(record_mach): New function.
+	(md_begin): Initialize `cur_mach'.
+	(assemble_*): Record current mach type.
+	(vu_count): New static local.
+	(assemble_vif): Temporary hack to properly align mpg/direct data.
+	(assemble_vu): Insert mpg every 256 insns.
+
+Thu Feb 19 02:17:03 1998  Doug Evans  <devans@charmed.cygnus.com>
+
+	* config/tc-dvp.c (LOCAL_LABEL_PREFIX,END_LABEL_PREFIX): New macros.
+	(inline_dmadata): Renamed from s_dmadata_implied.
+	(assemble_one_insn): Rewrite dma operand processing.
+	(md_apply_fix3): Handle DVP_OPERAND_DMA_NEXT.
+	(unique_name,setup_autocount): New functions.
+
+	* config/tc-dvp.c: Include stdarg.h/varargs.h.
+	(md_pseudo_table): Add .word.
+	(assemble_dma): Set alignment to 16 bytes.  Enable code that records
+	fixups.
+	(assemble_one_insn): Handle DVP_OPERAND_DMA_{ADDR,AUTOCOUNT}.
+	(md_apply_fix3): Handle DVP_OPERAND_DMA_ADDR.
+	(parse_dma_addr_autocount): Renamed from parse_dma_ptr_autocount.
+	Rewrite.
+	(eval_expr): New function.
+	(create_label,create_colon_label): New function.
+	(s_enddmadata): Rewrite.
+
+Wed Feb 18 18:11:42 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c (first_writes_to_seconds_operands): Special
+	handling of updates to the condition bit as this is shadow by
+	several registers.
+
+Wed Feb 18 15:49:56 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (parse_float): New function.
+	(assemble_vu): Handle loi insns.
+	(assemble_one_insn): Simplify suffix parsing.
+	Handle DVP_OPERAND_FLOAT.  Allow FAKE arguments to have a parser
+	handler.
+
+Wed Feb 18 14:30:26 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* doc/c-m32r.texi (M32R-Opts): Add --Wp and --Wnp.
+
+	* doc/as.texinfo (Overview): Add --Wp and --Wnp.
+
+	* config/tc-m32r.c (md_longopts): Accept --Wp as an abbreviation
+	for --warn-explicit-parallel-conflicts and --Wnp as an
+	abbreviation for --no-warn-explicit-parallel-conflicts.
+	(assemble_parallel_insn): Use non-relaxable versions of branch
+	instructions. 
+
+Wed Feb 18 11:00:18 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* app.c: Parse || as a seperator between assembler statements.
+
+Mon Feb 16 12:28:40 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c (md_assemble): Only parallelise instructions
+	when m32rx target is enabled and the instructions are not
+	relaxable. 
+
+Fri Feb 13 14:42:16 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c (first_writes_to_seconds_operands): Do not
+	bother checking insn which have no operands.
+
+Fri Feb 13 09:57:11 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c (first_writes_to_seconds_operands): New
+	function.  Replaces get_src_reg(), check_for_side_effects(),
+	reads_from_src_reg().  Uses new insn operand features of cgen.
+	(writes_to_pc): New function., but with new code suppressed for now.
+	(md_assemble): Call first_writes_to_seconds_operands().
+
+Wed Feb 11 10:32:28 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* doc/c-m32r.texi: Document warning and error messages.  Add
+	descriptions of --warn-explicit-parallel-conflicts.
+
+	* doc/as.texinfo: Add more m32rx command line options.
+
+Tue Feb 10 15:15:40 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-dvp.c (*): pke->vif, gpuif->gif.
+
+Tue Feb 10 18:04:00 1998  Jim Lemke  <jlemke@cygnus.com>
+
+	* config/tc-dvp.h: Add configuration specific section names.
+
+Mon Feb  9 16:23:11 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c (get_src_reg): Use m32r_cgen_get_operand()
+	rather than parsing syntax string manually.
+	(assemble_parallel_insn): Check for both forms of parallel
+	conflict. 
+
+Thu Jan 29 13:36:29 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* config/tc-m32r.c (allow_m32rx): Must compile with K&R C.
+	(m32rx support): only include #ifdef HAVE_CPU_M32RX.
+
+Wed Jan 28 16:27:27 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c (md_assemble): Fix determination of when
+	instructions can be combined in parallel.
+
+Wed Jan 28 10:00:40 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* configure.in: Add dvp support.
+	* configure: Regenerate.
+	* config/tc-dvp.[ch]: New files.
+
+Mon Jan 26 12:38:54 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c (reads_from_src_reg): Change second parameter
+	to a count of the number of matches to skip.
+	(can_make_parallel): Pass count of number of matches to skip to
+	reads_from_src_reg().
+
+Thu Jan 22 17:51:44 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c: Add support for swapping fixups of swap
+	instructions. 
+
+Tue Jan 20 17:08:53 1998  Nick Clifton  <nickc@cygnus.com>
+
+	* config/tc-m32r.c (md_assemble): Add code to swap explicitly
+	parallel instructions so that they are in the correct order.
+	(reads_from_src_reg, get_src_reg, can_make_parallel,
+	make_parallel): New functions to support opportunistic
+	parallelisation of adjacent instructions.

@@ -1,0 +1,656 @@
+2000-08-25  Alexandre Oliva  <aoliva@redhat.com>
+
+	* configure.in: Removed a few gratuitous differences from net GCC.
+	(target_libs): Reordered libstdcxx_version and target-librx.
+	(i[3456]86-*-cygwin): Don't use mh-x86pic.
+	(ia64-*-*, i370-*-*): Reordered.
+
+
+
+2000-07-11  Ben Elliston  <bje@redhat.com>
+
+	* Makefile.in (all-cgen): Do not depend on all-libiberty.
+
+2000-07-05  Ben Elliston  <bje@redhat.com>
+
+	* Makefile.in (all-cgen): Depend on all-guile.
+
+Wed May 10 19:53:15 2000  Jim Wilson  <wilson@cygnus.com>
+
+	* configure.in (ia64*-*-linux*): Delete noconfigdirs support.
+	(ia64*-*-elf*): Renamed from ia64*-*-*.  Delete sim.
+
+2000-05-02  Nick Clifton  <nickc@cygnus.com>
+
+	* merge-scripts: New directory.  Contains scripts for
+	performing source merges into devo.
+
+2000-04-27  Angela Marie Thomas <angela@cygnus.com>
+
+	* config.sub: Add marketing names for glibc2.0 vs glibc2.1 x86 linuxes.
+
+2000-04-06  Frank Ch. Eigler  <fche@redhat.com>
+
+	* configure.in (configdirs): Add libremote for some hosts.
+	* Makefile.in (*_MODULES): Add *-libremote.
+
+2000-04-06  Frank Ch. Eigler  <fche@redhat.com>
+
+	* configure.in: Remove gprof from noconfigdirs for mips targets.
+
+2000-04-05  Ben Elliston  <bje@redhat.com>
+
+	* configure.in: Always configure cgen, if present.
+
+2000-02-25  Frank Ch. Eigler  <fche@cygnus.com>
+
+	* Makefile.in (all-target-libstdc++): Add all-target-winsup dependency.
+	* configure.in (cygwin host/target): Use mh/mt-winx86pic if 
+	--enable-shared.
+	
+2000-02-16  Franz Sirl  <Franz.Sirl-kernel@lauterbach.com>
+
+	* config.guess: Synchronize with master repository.
+	* config.sub: Likewise.
+
+2000-02-14  Nick Clifton  <nickc@cygnus.com>
+
+	* MAINTAINERS: Add maintainers for MCore port.
+
+Wed Feb 02 16:15:00 2000  Ranjith Kumaran <ranjith@cygnus.com>
+
+	* config-ml.in: Add prefix and exec_prefix to fix multilib install.
+
+Tue Feb  1 00:07:46 2000  Hans-Peter Nilsson  <hp@bitrange.com>
+
+	* config.sub: Add mmix-knuth-mmixware.
+
+2000-01-31  Kaveh R. Ghazi  <ghazi@caip.rutgers.edu>
+
+	* MAINTAINERS: Pair cccp with cpplib maintainership.
+
+2000-01-27  Christopher Faylor <cgf@redhat.com>
+
+	* Makefile.in (CC_FOR_TARGET): Add new winsup directory
+	structure stuff to -L library search.
+	(CXX_FOR_TARGET): Ditto.
+	(CROSS_CHECK_MODULES): Fix spelling mistake.
+
+2000-01-24  Mark Mitchell  <mark@codesourcery.com>
+
+	* Makefile.in (CXX_FOR_TARGET): Use g++, not xgcc, to invoke
+	the C++ compiler.
+
+Wed Jan 12 18:00:26 2000  Mark P. Mitchell  <mark@codesourcery.com>
+
+	* configure.in: Fix typo in last change.
+
+2000-01-12  Richard Henderson  <rth@cygnus.com>
+
+	* configure.in: Don't build some bits for beos.
+
+2000-01-12  Joel Sherrill (joel@OARcorp.com)
+
+	* Makefile.in (CC_FOR_TARGET): Use newlib libraries as well
+	as include files.
+
+2000-01-11  Zack Weinberg  <zack@wolery.cumb.org>
+
+	* Add self as cpplib maintainer, as requested by Jason
+	Merrill.  Correct my e-mail address.
+
+2000-01-06  Geoff Keating  <geoffk@cygnus.com>
+
+	* configure.in: Use mt-aix43 to handle *_TARGET defs,
+	not mh-aix43.
+
+2000-01-03  Timothy Wall  <twall@cygnus.com>
+	
+	* configure.in (tic54x-*-*): define noconfigdirs for new tic54x target.
+	* config.sub (tic54x/c54x*): expand this target name
+
+Thu Dec 23 03:43:36 1999  Hans-Peter Nilsson  <hp@bitrange.com>
+	
+	* MAINTAINERS: Add myself to "write after approval" list.
+
+1999-12-14  Richard Henderson  <rth@cygnus.com>
+
+	* config.guess (alpha-osf, alpha-linux): Detect ev67.
+	* config.sub: Accept alphaev[78], alphaev8.
+
+Fri Dec 10 18:51:24 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* configure.in (ia64*-*-linux*): Add tk and diff to noconfigdirs.
+
+1999-12-08  Gavin Romig-Koch  <gavin@cetus.cygnus.com>
+
+	* Makefile.in (CONFIGURE_TARGET_MODULES): Insure that the
+	parent directories exist when making multilib directories.
+
+1999-12-03  Alexandre Oliva  <oliva@lsd.ic.unicamp.br>
+
+	* config.guess, config.sub: Update from autoconf.
+
+1999-12-01  Kevin Buettner  <kevinb@cygnus.com>
+
+	* configure.in: Enable gdb, mmalloc, and readline for ia64.
+
+1999-11-29  Bruce Korb  <autogen@linuxbox.com>
+
+	* MAINTAINERS:  update my playtime e-address.
+
+Tue Nov 23 00:57:41 1999  Rainer Orth  <ro@TechFak.Uni-Bielefeld.DE>
+
+	* config-ml.in (sparc*-*-*): Disable sparcv9 support if the
+	necessary libraries are missing.
+
+Fri Nov 19 11:22:31 MST 1999	Diego Novillo <dnovillo@cygnus.com>
+
+	* MAINTAINERS: Add new 'write after approval' maintainer.
+
+Wed Nov 17 16:08:43 1999  Alexandre Petit-Bianco  <apbianco@cygnus.com>
+
+	* MAINTAINERS: Add new Java maintainer.
+
+Wed Nov 10 22:56:22 1999  Alexandre Petit-Bianco  <apbianco@cygnus.com>
+
+	* ltmain.sh: Rebuilt.
+	* ltmain.in: Picked Anthony's patch from ltmain.sh.
+
+1999-11-15  Nick Clifton  <nickc@cygnus.com>
+
+	* configure.in: Add arm-wince-pe target.
+
+1999-11-01  Jason Molenda  (jsm@bugshack.cygnus.com)
+
+	* Makefile.in (install-texinfo): Only include this target for
+	Cygnus customers, not net distributions.
+
+1999-10-26  Frank Ch. Eigler  <fche@cygnus.com>
+
+	* configure.in (native_only): Remove gprof from $native_only, 
+	so it is by default built for cross toolchains.
+
+1999-10-25  Andreas Schwab  <schwab@suse.de>
+
+	* configure: Fix quoting inside arguments of eval.
+
+1999-10-21  Nick Clifton  <nickc@cygnus.com>
+
+	* config-ml.in: Allow suppression of ARM fast multiply multilibs. 
+
+1999-10-16  Anthony Green  <green@cygnus.com>
+
+	* ltmain.sh: Use case instead of basename to determine source
+	language.
+
+1999-10-16  Anthony Green  <green@cygnus.com>
+
+	* ltmain.sh: Correct last patch.  Use ||, not &&.
+
+1999-10-15  Anthony Green  <green@cygnus.com>
+
+	* ltmain.sh: Don't use -DPIC for Java code.
+
+Sun Oct  3 14:20:22 1999  Jeffrey A Law  (law@cygnus.com)
+
+	* configure.in (fr30): Fix typo.
+
+1999-09-23  Brendan Kehoe  <brendan@cygnus.com>
+
+	* Makefile.in (configure-target-libiberty): Depend on
+	configure-target-newlib, in order to accurately assess the presence
+	or absence of particular headers for the target.
+
+Wed Sep 22 16:38:10 1999  Christopher Faylor <cgf@cygnus.com>
+
+	* configure.in: Generalize test for {sh,mips} pe target.
+
+1999-09-22  DJ Delorie  <dj@cygnus.com>
+
+	* configure.in (host_tools): add less
+
+1999-09-21  Nick Clifton  <nickc@cygnus.com>
+
+	* config.sub: Add fr30 target.
+	* configure.in: Add fr30 target.
+	* MAINTAINERS: Add fr30 maintainer.
+
+Tue Sep  7 23:33:57 1999  Linas Vepstas  <linas@linas.org>
+
+	* config.guess: Add OS/390 match pattern.
+	* config.sub: Add mvs, openedition targets.
+	* configure.in (i370-ibm-opened*): New.
+
+Wed Sep 15 03:41:25 1999  Jeffrey A Law  (law@cygnus.com)
+
+	* configure.in: Do build gnu-ld for hppa*w-*-*.  Provide default
+	locations for X11 headers and libraries for hppa*w-*-*.
+
+1999-09-08  Felix Lee  <flee@cygnus.com>
+
+	* config.sub: Add "ee" and "ee-dvp" marketing names.
+	* configure.in: "dvp-elf" becomes "ee-dvp".
+
+Mon Aug 30 15:31:02 1999  Jeffrey A Law  (law@cygnus.com)
+
+	* configure.in: Do not configure byacc for PA64.
+
+1999-08-10  Anthony Green  <green@cygnus.com>
+
+	* Makefile.in (all-target-libffi): Depend on configuring libffi, not
+	building GCC.
+
+1999-08-08  Anthony Green  <green@cygnus.com>
+
+	* configure.in (target_libs): Added target-libffi.
+	* Makefile.in (ALL_TARGET_MODULES): Added libffi.
+	(CONFIGURE_TARGET_MODULES): Likewise.
+	(CHECK_TARGET_MODULES): Likewise.
+	(INSTALL_TARGET_MODULES): Likewise.
+	(CLEAN_TARGET_MODULES): Likewise.
+	(configure-target-libffi): New target.
+	(all-target-libffi): Likewise.
+	(all-target-libjava): Depend on all-target-libffi.
+	(configure-target-libjava): Depend on configure-target-libffi.
+
+1999-08-06  Michael Meissner  <meissner@cygnus.com>
+
+	* configure.in (*-*-cygwin*): If the build system and the host are
+	both cygwin, build texinfo.
+
+Wed Aug 25 01:12:25 1999  Rainer Orth  <ro@TechFak.Uni-Bielefeld.DE>
+
+	* config-ml.in: Pass compiler flag corresponding to multidirs to
+	subdir configures.
+
+Thu Aug  5 13:59:03 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* configure.in (ia64*-*-*, ia64*-*-linux*): Enable C++ libraries and
+	misc utilities.
+
+Wed Aug  4 02:07:14 1999  Jeffrey A Law  (law@cygnus.com)
+
+	* config.sub (vxworks case): Use os=-vxworks, not os=vxworks.
+
+1999-07-28  Jason Molenda  (jsm@bugshack.cygnus.com)
+
+	* config.sub: Recognize mips*-tx49-elf as a TX49 target.
+
+1999-07-22  Richard Henderson  <rth@cygnus.com>
+
+	* configure: Disable warnings CYGNUS LOCAL.
+
+1999-07-16  Drew Moseley  <dmoseley@cygnus.com>
+
+	* configure.in (noconfigdirs): Removed autoconf, automake
+	and gprof from the noconfigdirs list for cygwin hosts.
+
+Tue Jun 29 14:06:56 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* configure.in (ia64*-*-linux*): New.  Add cross_only to skipdirs.
+
+Tue Jun 22 23:45:18 1999  Tom Tromey  <tromey@cygnus.com>
+
+	* configure.in (target_libs): Added target-zlib.
+	* Makefile.in (ALL_TARGET_MODULES): Added zlib.
+	(CONFIGURE_TARGET_MODULES): Likewise.
+	(CHECK_TARGET_MODULES): Likewise.
+	(INSTALL_TARGET_MODULES): Likewise.
+	(CLEAN_TARGET_MODULES): Likewise.
+	(configure-target-zlib): New target.
+	(all-target-zlib): Likewise.
+	(all-target-libjava): Depend on all-target-zlib.
+	(configure-target-libjava): Depend on configure-target-zlib.
+
+	* Makefile.in (configure-target-libjava): Depend on
+	configure-target-newlib.
+	(configure-target-boehm-gc): New target.
+	(configure-target-qthreads): New target.
+
+        * configure.in (host_tools): Added zip.
+        * Makefile.in (all-target-libjava): Depend on all-zip.
+        (all-zip): New target.
+        (ALL_MODULES): Added all-zip.
+        (NATIVE_CHECK_MODULES): Added check-zip.
+        (INSTALL_MODULES): Added install-zip.
+        (CLEAN_MODULES): Added clean-zip.
+
+        * configure.in (target_libs): Added target-qthreads.
+        * Makefile.in (ALL_TARGET_MODULES): Added qthreads.
+        (CONFIGURE_TARGET_MODULES): Likewise.
+        (CHECK_TARGET_MODULES): Likewise.
+        (INSTALL_TARGET_MODULES): Likewise.
+        (CLEAN_TARGET_MODULES): Likewise.
+        (all-target-qthreads): New target.
+        (configure-target-libjava): Depend on configure-target-qthreads.
+        (all-target-libjava): Depend on all-target-qthreads.
+
+	* Makefile.in (ALL_TARGET_MODULES): Added libjava, boehm-gc.
+	(CONFIGURE_TARGET_MODULES): Likewise.
+	(CHECK_TARGET_MODULES): Likewise.
+	(INSTALL_TARGET_MODULES): Likewise.
+	(CLEAN_TARGET_MODULES): Likewise.
+	(all-target-libjava): New target.
+	(all-target-boehm-gc): Likewise.
+	* configure.in (target_libs): Added libjava, boehm-gc.
+
+1999-06-21  Angela Marie Thomas <angela@cygnus.com>
+
+	* configure (tooldir): Set OBJCOPY and OBJDUMP appropriately for
+	Canadian cross.
+
+1999-06-18  Jim Wilson  <wilson@cygnus.com>
+
+	* configure.in (ia64*-*-*): Enable byacc.  Move before *-*-linux*.
+
+1999-06-11  Drew Moseley  <dmoseley@cygnus.com>
+
+	* configure (tooldir): Force configure to set OBJCOPY and OBJDUMP
+	appropriately.
+
+	* Makefile.in (configure-target-cygmon): Make
+	configure-target-cygmon depend on configure-target-bsp.
+
+1999-06-09  Jim Wilson  <wilson@cygnus.com>
+
+	* configure.in (ia64*-*-*): Enable flex.
+
+Tue Jun  8 20:52:22 1999  Andrew Cagney  <cagney@b1.cygnus.com>
+
+	* config-ml.in: Create multi-lib directory path by parts.  Do not
+ 	assume parent directories have been created.
+
+Thu Jun  3 02:18:30 1999  Richard Henderson  <rth@cygnus.com>
+
+	* config.sub: Match ia64 with a company name.
+	* configure.in (ia64-*): Re-enable binutils.
+
+Tue Jun 01 16:57:46 1999  Jeff Johnston <jjohnstn@cygnus.com>
+
+        * configure.in: Enable target-libgloss for sh targets.
+
+1999-05-28  Gavin Romig-Koch  <gavin@cygnus.com>
+
+	* configure.in (sh*-*-pe,mips*-*-pe): Remove the C++ libraries.
+	
+1999-05-28  DJ Delorie  <dj@cygnus.com>
+
+	* configure.in (sh*-*-pe,mips*-*-pe): add utils for Windows CE
+
+Wed May 26 15:44:19 1999  Christopher Faylor <cgf@cygnus.com>
+
+	* configure.in: Add back C++ libraries.
+
+1999-05-24  Syd Polk  <spolk@cygnus.com>
+
+	* Makefile.in: Don't build all-flexlm for all-snavigator
+	anymore.
+Tue May 25 15:18:57 1999  Christopher Faylor <cgf@cygnus.com>
+
+	* config.sub: Replace missing parenthesis.
+	* configure.in: Don't build expect or dejagnu for Windows CE.
+
+Tue May 25 14:16:29 1999  Christopher Faylor <cgf@cygnus.com>
+
+	* configure.in ({mips,sh}-pe): Limit the modules that are built for
+	Windows CE.
+
+1999-05-24  Nick Clifton  <nickc@cygnus.com>
+
+	* config.sub: Tidied up case statements.
+
+Tue May 25 11:34:43 1999  Andrew Cagney  <cagney@amy.cygnus.com>
+
+	* config.sub (maybe_os): Missing paren in case statement.
+
+Tue May 25 11:20:46 1999  H.J. Lu  (hjl@gnu.org)
+
+	* config.guess (dummy): Changed to $dummy.
+
+
+1999-05-22  Ben Elliston  <bje@cygnus.com>
+
+	* config.guess: Handle NEC UX/4800. Contributed by Jiro Takabatake
+	<jiro@din.or.jp>.
+
+	* config.guess: Merge with FSF version. Future changes will be
+	more accurately recorded in this ChangeLog.
+	* config.sub: Likewise.
+
+1999-05-20  Jim Wilson  <wilson@cygnus.com>
+
+	* configure.in (ia64*-*-*): Don't build C++ libraries.
+
+1999-05-18  Ulrich Drepper  <drepper@cygnus.com>
+
+	* configure.in: There is currently no support for gdb on the
+	Netwinder platform.
+
+1999-05-13  Jim Wilson  <wilson@cygnus.com>
+
+	* config.guess (i?86:*:5:7): Change the "7" to "7*" to accept 7.0.1.
+
+1999-05-11  DJ Delorie  <dj@cygnus.com>
+
+	* config.sub: Add Windows/CE support (mips64vr4111el)
+
+Sun May  9 17:35:05 1999  Jim Wilson  <wilson@cygnus.com>
+
+	* config.sub, configure.in: Add ia64 support.
+
+1999-05-05  Tom Tromey  <tromey@cygnus.com>
+
+	* ltmain.sh: Added missing `$'.
+
+	* configure.in (target_libs): Added target-zlib.
+	* Makefile.in (ALL_TARGET_MODULES): Added zlib.
+	(CONFIGURE_TARGET_MODULES): Likewise.
+	(CHECK_TARGET_MODULES): Likewise.
+	(INSTALL_TARGET_MODULES): Likewise.
+	(CLEAN_TARGET_MODULES): Likewise.
+	(configure-target-zlib): New target.
+	(all-target-zlib): Likewise.
+	(all-target-libjava): Depend on all-target-zlib.
+	(configure-target-libjava): Depend on configure-target-zlib.
+
+1999-05-04  Tom Tromey  <tromey@cygnus.com>
+
+	* ltmain.in: [mode link] Reverted change of 1999-04-30.  Instead,
+	put `-B' options from command line into new CC.
+
+Thu May 20 10:00:42 1999   Stephen L Moshier  <moshier@world.std.com>
+
+	 * Makefile.in (GCC_FOR_TARGET): Add -I$(build_tooldir)/include.
+
+1999-04-23  Tom Tromey  <tromey@cygnus.com>
+
+	* ltconfig, ltmain.sh: Update to libtool 1.2f.
+
+Tue Apr 13 22:50:54 1999  Donn Terry (donn@interix.com)
+                          Martin Heller (Ing.-Buero_Heller@t-online.de)
+
+	* config.guess (interix Alpha): Add.
+
+Sun Apr 11 23:55:34 1999  Alexandre Oliva  <oliva@dcc.unicamp.br>
+
+	* config-ml.in: On mips*-*-*, if multidirs contains mabi=64, try to
+	link a trivial program with -mabi=64.  If it fails, remove mabi=64
+	from multidirs.
+
+Sat Apr 10 21:50:01 1999  Philipp Thomas  (kthomas@gwdg.de)
+
+	* config.sub: Set basic_machine to i586 when target_alias = k6-*.
+
+1998-12-11  Tom Tromey  <tromey@cygnus.com>
+
+	* Makefile.in (configure-target-libjava): Depend on
+	configure-target-newlib.
+	(configure-target-boehm-gc): New target.
+	(configure-target-qthreads): New target.
+
+Mon Oct 12 12:09:30 1998  Alexandre Oliva  <oliva@dcc.unicamp.br>
+
+	* Makefile.in (build_tooldir): New variable, same as tooldir.
+	(CC_FOR_TARGET, GCC_FOR_TARGET, CXX_FOR_TARGET): Add
+	-B$(build_tooldir)/bin/.
+	(BASE_FLAGS_TO_PASS): Pass build_tooldir down.
+
+Fri Aug 21 13:33:13 1998  Tom Tromey  <tromey@cygnus.com>
+
+	* configure.in (target_libs): Added target-qthreads.
+	* Makefile.in (ALL_TARGET_MODULES): Added qthreads.
+	(CONFIGURE_TARGET_MODULES): Likewise.
+	(CHECK_TARGET_MODULES): Likewise.
+	(INSTALL_TARGET_MODULES): Likewise.
+	(CLEAN_TARGET_MODULES): Likewise.
+	(all-target-qthreads): New target.
+	(configure-target-libjava): Depend on configure-target-qthreads.
+	(all-target-libjava): Depend on all-target-qthreads.
+
+Wed May  6 10:26:06 1998  Stu Grossman  <grossman@babylon-5.cygnus.com>
+
+	* Makefile.in:  Add dependencies for boehm-gc to libjava.
+
+Wed Apr 29 17:07:10 1998  Stu Grossman  <grossman@babylon-5.cygnus.com>
+
+	* Makefile.in: Added dependencies to all-target-boehm-gc and
+ 	all-target-libjava to have them configure during the build.
+
+Mon Apr 20 14:26:26 1998  Tom Tromey  <tromey@cygnus.com>
+
+	* Makefile.in (ALL_TARGET_MODULES): Added libjava, boehm-gc.
+	(CONFIGURE_TARGET_MODULES): Likewise.
+	(CHECK_TARGET_MODULES): Likewise.
+	(INSTALL_TARGET_MODULES): Likewise.
+	(CLEAN_TARGET_MODULES): Likewise.
+	(all-target-libjava): New target.
+	(all-target-boehm-gc): Likewise.
+	* configure.in (target_libs): Added libjava, boehm-gc.
+
+
+1997-09-15 02:37  Ulrich Drepper  <drepper@cygnus.com>
+
+	* config/mt-linux: Define CXXFLAGS to make sure -fvtable-thunks is
+	used.
+	* configure.in: Name Linux target fragment.
+
+	* configure: Rewrite so that project Makefile fragment is inserted
+	first and appears last in the resulting Makefile.
+
+1998-12-14  Gavin Romig-Koch  <gavin@cygnus.com>
+
+	* config.sub (mips64vr5xxxel-elf): New.
+
+Fri Dec 11 17:02:29 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	Fri Aug 21 18:13:28 EDT 1998  Jim Lemke  <jlemke@cygnus.com>
+
+	* configure.in (mips64el-skyb-elf): Use fragment mt-skyb and
+	exclude target-libiberty, target-libg++, etc.
+	* config/mt-skyb: Do not install gcc, g++, libc, libgcc, etc.
+
+	Mon Aug 10 23:04:56 EDT 1998  Jim Lemke  <jlemke@cygnus.com>
+
+	* config.sub (vpu-elf): Add a "marketing name" for mips64el-skyb-elf.
+
+	Mon Aug 10 18:59:42 EDT 1998  Jim Lemke  <jlemke@cygnus.com>
+
+	* configure.in (mips64el-skyb-elf): added new target
+
+Mon Oct 19 15:43:17 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* Makefile.in (all-cgen): Depend on all-libiberty.
+
+Wed Oct 14 17:23:40 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* configure.in (enable_cgen_maint): Fix typo.
+
+Wed Jul  1 18:52:40 1998  Doug Evans  <devans@seba.cygnus.com>
+
+	* configure.in: configure cgen if --enable-cgen-maint.
+	* Makefile.in (ALL_MODULES,CLEAN_MODULES): Add all-cgen.
+	(all-cgen): New rule.
+	(all-opcodes,all-sim): Depend on all-cgen.
+
+Tue Apr 28 16:24:24 1998  Jason Molenda  (crash@bugshack.cygnus.com)
+
+	* Makefile.in (install-gdbtk): Call this 'install-gdb' so that
+	the right GUI libraries and files are installed along with GDB.
+
+Fri Apr 24 09:28:15 1998  Ben Elliston  <bje@cygnus.com>
+
+	* Makefile.in: Added standard targets for `flexlm'.
+	Added intermodule dependency for `all-snavigator'.
+
+	* configure.in: Include `flexlm' as a host library.
+
+Thu Mar 26 15:00:11 1998  Keith Seitz  <keiths@onions.cygnus.com>
+
+	* configure: Do not disable building gdbtk for cygwin32 hosts.
+
+Wed Jan 28 11:59:32 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* configure.in: Add dvp-elf support.
+	* config.sub: Recognize dvp cpu.
+
+Mon Dec 22 11:27:12 1997  Jeffrey A Law  (law@cygnus.com)
+
+        * config.sub (mips64vr5xxx-elf): Handle.  Treat as mips64vr5000-elf.
+
+Wed Oct 22 14:05:29 1997  Andrew Cagney  <cagney@b1.cygnus.com>
+
+	* config.sub (maybe_os): Add mips64vr5400.
+
+Thu Sep 18 15:37:42 1997  Andrew Cagney  <cagney@b1.cygnus.com>
+
+	* configure (tooldir): enable_gdbtk=YES for cygwin32, NO for
+ 	windows.  Consistent with gdb/configure.
+
+Fri Jul 24 08:43:36 1998  Doug Evans  <devans@canuck.cygnus.com>
+
+	* configure.in (mips64r5900-sky-elf*): Use config/mt-sky.
+	Set extraconfigdirs to build dvp-elf-as.
+Tue Feb 25 11:41:51 1997  Tom Tromey  <tromey@cygnus.com>
+
+	* configure.in (host_libs): Build itcl after tcl, tk.
+
+	* configure.in (host_libs): Added db, itcl.
+	(host_tools): Added sn.
+	(noconfigdirs): Added itcl, db, sn in appropriate places.
+	(native_only): Added sn.
+
+	* Makefile.in (all-db, all-sn): New targets.
+	(ALL_MODULES): Added all-sn.
+	(CROSS_CHECK_MODULES): Added check-sn.
+	(INSTALL_MODULES): Added install-sn.
+	(CLEAN_MODULES): Added clean-sn.
+
+Fri Feb  7 16:39:29 1997  Gavin Koch  <gavin@cygnus.com>
+
+	* config.sub, configure.in: add r5900
+
+	* configure: enable_gdbtk=no for cygwin32-hosted toolchains
+Fri Feb  7 16:39:29 1997  Gavin Koch  <gavin@cygnus.com>
+
+	* config.sub, configure.in: add r5900
+
+Sat Jun 15 17:13:25 1996  Geoffrey Noer <noer@cygnus.com>
+
+	* configure: enable_gdbtk=no for cygwin32-hosted toolchains
+Sat Jan  6 07:23:33 1996  Michael Meissner  <meissner@wogglebug.tiac.net>
+
+	* Makefile.in (all-gdb): Depend on $(GDB_TK).
+	* configure (GDB_TK): Set GDB_TK to either "all-tcl all-tk" or
+	nothing depending on whether gdbtk is being built.
+
+Sat Aug  5 09:51:49 1995  Fred Fish  <fnf@rtl.cygnus.com>
+
+	* Makefile.in (GDBTK_SUPPORT_DIRS):  Define and pass as part of
+	SUPPORT_FILES to submakes.
+
+Mon Apr 10 14:38:20 1995  Jason Molenda (crash@phydeaux.cygnus.com)
+
+	* Makefile.in: move {all,check,install}-gdb from *_MODULES
+	to *_X11_MODULES due to gdbtk needing X include files et al.
+
