@@ -280,6 +280,7 @@ static int mips_gp32 = 0;
 /* Itbl support may require additional care here. */
 #define cop_interlocks (mips_cpu == CPU_R4300		\
 			|| mips_cpu == CPU_VR5400	\
+			|| mips_cpu == CPU_R5900	\
 			)
 
 /* Is this a mfhi or mflo instruction?  */
@@ -421,6 +422,10 @@ static int mips_optimize = 2;
    equivalent to seeing no -g option at all.  */
 static int mips_debug = 0;
 
+/* SCE LOCAL */
+static int mips_r59_bug_workaround = 0;
+/* end SCE LOCAL */
+
 /* The previous instruction.  */
 static struct mips_cl_insn prev_insn;
 
@@ -475,6 +480,12 @@ static int prev_nop_frag_required;
 
 /* The number of instructions we've seen since prev_nop_frag.  */
 static int prev_nop_frag_since;
+
+/* SCE LOCAL */
+/* Non-zero if the previous branch instruction may formed
+   invalid loop for Emotion Engine. */
+static int prev_insn_may_cause_r59_bug;
+/* end SCE LOCAL */
 
 /* For ECOFF and ELF, relocations against symbols are done in two
    parts, with a HI relocation and a LO relocation.  Each relocation
@@ -1485,6 +1496,31 @@ mips16_mark_labels ()
     }
 }
 
+/* SCE local */
+static int
+check_branch_or_jump_insn(buf)
+     unsigned char *buf;
+{
+  unsigned int insn = buf[3] << 24 | buf[2] << 16 | buf[1] << 8 | buf[0];
+  unsigned int opc = insn >> 26;
+  unsigned int rt = (insn >> 16) & 0x1f;
+  unsigned int fn = insn & 0x3f;
+
+  /* j, jal, beq, bne, blez, bgtz */
+  if ((opc >= 2 && opc <= 7)
+      /* beql, bnel, blezl, bgtzl */
+      || (opc >= 20 && opc <= 23)
+      /* jr, jalr */
+      || (opc == 0 && (fn == 8 || fn == 9))
+      /* bltz, bgez, bltzl, bgezl, bltzal, bgezal, bltzall, bgezall */
+      || (opc == 1 && ((rt <= 3) || (rt >= 16 && rt <= 19)))
+      /* bc1f, bc1t, bc1fl, bc1tl, bc2f, bc2t, bc2fl, bc2tl */
+      || ((opc == 17 || opc == 18) && (rt <= 3)))
+    return 1;
+  return 0;
+}
+/* end SCE local */
+
 /* Output an instruction.  PLACE is where to put the instruction; if
    it is NULL, this uses frag_more to get room.  IP is the instruction
    information.  ADDRESS_EXPR is an operand of the instruction to be
@@ -1503,6 +1539,80 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
   fixS *fixp;
   int nops = 0;
 
+  /* SCE local */
+#define SAFE_LOOP_BODY_LEN 5
+  int nops2 = 0;
+  int dont_swap = 0;
+
+  if (prev_insn_may_cause_r59_bug)
+    {
+      prev_insn_may_cause_r59_bug = 0;
+      /* check if the current insn is NOP or not. */
+      if (ip->insn_opcode != 0x00000000)
+	as_bad (_("problematic short loop for Emotion Engine in noreorder section"));
+    }
+	
+  /* The Emotion Engine #2.X mistakes branch target address
+     under certain condition. This defect does not happen if
+     all 'do ... while()' loops consists of more than equal 
+     to five instructions (excludes a branch instruction and
+     an instruction in BDS), so we have to ensure that all
+     loops have at least five instructions.
+     Here may not be a right place to do work around but
+     following code works anyway.  */
+  if (mips_cpu == 5900
+      && reloc_type == BFD_RELOC_16_PCREL_S2
+      && address_expr != NULL
+      && address_expr->X_add_symbol != NULL
+      && symbol_constant_p (address_expr->X_add_symbol)
+      && symbol_get_frag(address_expr->X_add_symbol) != &zero_address_frag)
+    {
+      struct frag *fp = symbol_get_frag(address_expr->X_add_symbol);
+      int i = S_GET_VALUE (address_expr->X_add_symbol);
+      int adjust_value = i;
+      int loop_body_len = 0;
+
+      while (fp && (loop_body_len <= SAFE_LOOP_BODY_LEN))
+	{
+	  /* 'fp->fr_var' is not added to 'upper_bound' because
+	     size of variant portion of the frag may be zero and
+	     we can't know exact size of it, so we have to assume
+	     worst case here.  */
+	  int upper_bound = fp == frag_now ? frag_now_fix() : fp->fr_fix;
+
+	  for ( ; i < upper_bound; i += 4)
+	    if (check_branch_or_jump_insn (&fp->fr_literal[i]))
+	      goto ee_defect_check_done;
+	  loop_body_len += ((upper_bound - adjust_value) >> 2);
+	  adjust_value = 0;
+	  i = 0;
+	  fp = fp->fr_next;
+	}
+
+#if 1
+      if (loop_body_len < SAFE_LOOP_BODY_LEN)
+	nops2 = SAFE_LOOP_BODY_LEN - loop_body_len;
+      else if (loop_body_len == SAFE_LOOP_BODY_LEN)
+	dont_swap = 1;
+#else
+      if (mips_opts.noreorder)
+	{
+	  if (loop_body_len < SAFE_LOOP_BODY_LEN)
+	    {
+	      prev_insn_may_cause_r59_bug = 1;
+	      dont_swap = 1;
+	    }
+	  else if (loop_body_len == SAFE_LOOP_BODY_LEN)
+	    dont_swap = 1;
+	}
+      else if (loop_body_len <= SAFE_LOOP_BODY_LEN)
+	dont_swap = 1;
+#endif
+    }
+ee_defect_check_done:
+  ;
+  /* end SCE local */
+
   /* Mark instruction labels in mips16 mode.  */
   if (mips_opts.mips16)
     mips16_mark_labels ();
@@ -1510,7 +1620,15 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
   prev_pinfo = prev_insn.insn_mo->pinfo;
   pinfo = ip->insn_mo->pinfo;
 
+/* SCE local */
+#if 1
+  if (place == NULL && (! mips_opts.noreorder || prev_nop_frag != NULL || nops2 != 0))
+#else
+/* end SCE local */
   if (place == NULL && (! mips_opts.noreorder || prev_nop_frag != NULL))
+/* SCE local */
+#endif
+/* end SCE local */
     {
       int prev_prev_nop;
 
@@ -1762,8 +1880,21 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
 	  && ip->insn_opcode == (unsigned) (mips_opts.mips16 ? 0x6500 : 0))
 	--nops;
 
+/* SCE local */
+      if (nops2 > 0 && mips_opts.noreorder)
+	  as_bad (_("problematic short loop for Emotion Engine in noreorder section"));
+      if (nops2 > nops) nops = nops2;
+/* end SCE local */
       /* Now emit the right number of NOP instructions.  */
+/* SCE local */
+#if 1
+      if (nops2 > 0 || (nops > 0 && ! mips_opts.noreorder))
+#else
+/* end SCE local */
       if (nops > 0 && ! mips_opts.noreorder)
+/* SCE local */
+#endif
+/* end SCE local */
 	{
 	  fragS *old_frag;
 	  unsigned long old_frag_offset;
@@ -1773,6 +1904,17 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
 	  old_frag = frag_now;
 	  old_frag_offset = frag_now_fix ();
 
+/* SCE local */
+	  for (l = insn_labels; l != NULL; l = l->next)
+	    {
+	      assert (S_GET_SEGMENT (l->label) == now_seg);
+	      symbol_set_frag (l->label, frag_now);
+	      S_SET_VALUE (l->label, (valueT) frag_now_fix ());
+	      /* mips16 text labels are stored as odd.  */
+	      if (mips_opts.mips16)
+		S_SET_VALUE (l->label, S_GET_VALUE (l->label) + 1);
+	    }
+/* end SCE local */
 	  for (i = 0; i < nops; i++)
 	    emit_nop ();
 
@@ -1790,6 +1932,9 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
 	      frag_grow (40);
 	    }
 
+/* SCE local */
+#if 0
+/* end SCE local */
 	  for (l = insn_labels; l != NULL; l = l->next)
 	    {
 	      assert (S_GET_SEGMENT (l->label) == now_seg);
@@ -1799,6 +1944,9 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
 	      if (mips_opts.mips16)
 		S_SET_VALUE (l->label, S_GET_VALUE (l->label) + 1);
 	    }
+/* SCE local */
+#endif
+/* end SCE local */
 
 #ifndef NO_ECOFF_DEBUGGING
 	  if (ECOFF_DEBUGGING)
@@ -2032,7 +2180,16 @@ append_insn (place, ip, address_expr, reloc_type, unmatched_hi)
       if ((pinfo & INSN_UNCOND_BRANCH_DELAY)
 	  || (pinfo & INSN_COND_BRANCH_DELAY))
 	{
+/* SCE local */
+#if 1
+	  if (dont_swap
+	      || mips_optimize < 2
+#else
+/* end SCE local */
 	  if (mips_optimize < 2
+/* SCE local */
+#endif
+/* end SCE local */
 	      /* If we have seen .set volatile or .set nomove, don't
 		 optimize.  */
 	      || mips_opts.nomove != 0
@@ -2605,6 +2762,7 @@ macro_build (place, counter, ep, name, fmt, va_alist)
 	case 't':
 	case 'w':
 	case 'E':
+	case '1':
 	  insn.insn_opcode |= va_arg (args, int) << 16;
 	  continue;
 
@@ -4954,6 +5112,11 @@ macro (ip)
       goto ld;
     case M_LQ_AB:
       s = "lq";
+      goto ld;
+    case M_LQC2_AB:
+      s = "lqc2";
+      /* Itbl support may require additional care here. */
+      coproc = 1;
     ld:
       if (breg == treg || coproc || lr)
 	{
@@ -5035,6 +5198,11 @@ macro (ip)
       goto st;
     case M_SQ_AB:
       s = "sq";
+      goto st;
+    case M_SQC2_AB:
+      s = "sqc2";
+      /* Itbl support may require additional care here. */
+      coproc = 1;
     st:
       tempreg = AT;
       used_at = 1;
@@ -5048,7 +5216,12 @@ macro (ip)
 	  || mask == M_S_DAB)
 	fmt = "T,o(b)";
       else if (coproc)
-	fmt = "E,o(b)";
+	{
+	  if (mask == M_LQC2_AB || mask == M_SQC2_AB)
+	    fmt = "1,o(b)";
+	  else
+	    fmt = "E,o(b)";
+	}
       else
 	fmt = "t,o(b)";
 

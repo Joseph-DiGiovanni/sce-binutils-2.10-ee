@@ -334,6 +334,11 @@ static int no_fetching = 0;
 
 static int no_interdependency = 0;
 
+/* Issue a warning message if the Q register is accessed while D stage is
+   executed or P register is accessed while N stage is executed. */
+
+static int read_old_value = 0;
+
 /* Current opcode/operand for use by md_operand.  */
 static const dvp_opcode *cur_opcode;
 static const dvp_operand *cur_operand;
@@ -366,7 +371,9 @@ struct option md_longopts[] =
   { "no-fetching", no_argument, NULL, OPTION_NO_FETCHING_I_REG },
 #define OPTION_NO_INTERDEPENDANCY (OPTION_NO_FETCHING_I_REG + 1)
   { "no-interdependency", no_argument, NULL, OPTION_NO_INTERDEPENDANCY},
-  {NULL, no_argument, NULL, 0}
+#define OPTION_READ_OLD_VALUE (OPTION_NO_INTERDEPENDANCY + 1)
+  { "read-old-value", no_argument, NULL, OPTION_READ_OLD_VALUE},
+  {NULL, no_argument, NULL, 0},
 };
 size_t md_longopts_size = sizeof(md_longopts);
 
@@ -392,6 +399,9 @@ md_parse_option (c, arg)
       break;
     case OPTION_NO_INTERDEPENDANCY :
       no_interdependency = 1;
+      break;
+    case OPTION_READ_OLD_VALUE :
+      read_old_value = 1;
       break;
     default :
       return 0;
@@ -2206,8 +2216,8 @@ up:
 
 		   if (!strcmp (LIW[j].lower.name, "waitq"))
 		     distance += 13;
-		   else if (LIW[j].upper.Q)
-		     as_warn_where (LIW[j].file, LIW[j].line_no,"the value of Q register is unpredictable");
+		   else if (LIW[j].upper.Q && read_old_value)
+		     as_warn_where (LIW[j].file, LIW[j].line_no,"Q register is accessed while D stage is executed");
 
 		 }
 
@@ -2223,8 +2233,8 @@ up:
 		  if (!strcmp (LIW[j].lower.name, "waitp"))
 		    distance += 54;
 		   
-		  if (LIW[j].lower.p_src)
-		    as_warn_where (LIW[j].file, LIW[j].line_no, "The value of P register is unpredicatable");
+		  if (LIW[j].lower.p_src && read_old_value)
+		    as_warn_where (LIW[j].file, LIW[j].line_no, "P register is accessed while N stage is executed");
 		}
 
 	       j++;
@@ -3211,9 +3221,10 @@ create_vuoverlay_section (section_name, addr, start_label, end_label)
      but we can compute it from the start and end labels.  */
   /* FIXME: This causes the section to occupy space in the file.  */
   if (start_label)
-    frag_var (rs_space, 1, 1, (relax_substateT) 0,
-	      expr_build_binary (O_subtract, end_label, start_label),
-	      (offsetT) 0, (char *) 0);
+    *frag_var (rs_space, 1, 1, (relax_substateT) 0,
+	       expr_build_binary (O_subtract, end_label, start_label),
+	       (offsetT) 0, (char *) 0)
+      = 0;
 
 #if 0 /* already done */
   /* Initialize $.mpgloc.  */

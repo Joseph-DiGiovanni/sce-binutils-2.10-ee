@@ -1153,6 +1153,18 @@ change_base (idx, in, out)
 	  idx = sb_strtol (idx, in, radix, &value);
 	  sprintf (buffer, "%d", value);
 	  sb_add_string (out, buffer);
+	  /* SCE local */
+	  if (idx < in->len && in->ptr[idx] == '.')
+	    {
+	      /* The literal is a floating point one in deed. */
+	      sb_add_char (out, in->ptr[idx++]);
+	      while (idx < in->len && isdigit (in->ptr[idx]))
+		{
+		  sb_add_char (out, in->ptr[idx]);
+		  idx ++;
+		}
+	    }
+	  /* end SCE local */
 
 	  /* Skip all undigsested letters.  */
 	  while (idx < in->len && ISNEXTCHAR (in->ptr[idx]))
