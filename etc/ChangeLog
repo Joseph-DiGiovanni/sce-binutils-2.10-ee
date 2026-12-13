@@ -1,3 +1,7 @@
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* Install.in: Remove.
+
 1999-04-01  Jim Blandy  <jimb@zwingli.cygnus.com>
 
 	* add-log.el, add-log.vi: New files.
