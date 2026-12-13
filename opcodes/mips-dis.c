@@ -91,6 +91,10 @@ print_insn_arg (d, l, pc, info)
     case ',':
     case '(':
     case ')':
+    case '[':
+    case ']':
+    case '+':
+    case '-':
       (*info->fprintf_func) (info->stream, "%c", *d);
       break;
 
@@ -198,6 +202,122 @@ print_insn_arg (d, l, pc, info)
 			     (l >> OP_SH_FS) & OP_MASK_FS);
       break;
 
+    case '0':
+      (*info->fprintf_func) (info->stream, "%d",
+			     /* get bits 6-10 and sign extend */
+                             (((l >> 6) & 0x1f) ^ 0x10) - 0x10);
+      break;
+
+    case '9':
+      (*info->fprintf_func) (info->stream, "vi27");
+      break;
+
+    case '1':
+      (*info->fprintf_func) (info->stream, "vf%d",
+			     (l >> OP_SH_FT) & OP_MASK_FT);
+      break;
+    case '2':
+      (*info->fprintf_func) (info->stream, "vf%d",
+			     (l >> OP_SH_FS) & OP_MASK_FS);
+      break;
+    case '3':
+      (*info->fprintf_func) (info->stream, "vf%d",
+			     (l >> OP_SH_FD) & OP_MASK_FD);
+      break;
+
+    case '4':
+      (*info->fprintf_func) (info->stream, "vi%d",
+			     (l >> OP_SH_FT) & OP_MASK_FT);
+      break;
+    case '5':
+      (*info->fprintf_func) (info->stream, "vi%d",
+			     (l >> OP_SH_FS) & OP_MASK_FS);
+      break;
+    case '6':
+      (*info->fprintf_func) (info->stream, "vi%d",
+			     (l >> OP_SH_FD) & OP_MASK_FD);
+      break;
+
+    case '7':
+      (*info->fprintf_func) (info->stream, "vf%d",
+			     (l >> OP_SH_FT) & OP_MASK_FT);
+      switch ((l >> 23) & 0x3)
+	{
+	  case 0:
+	    (*info->fprintf_func) (info->stream, "x");
+	    break;
+	  case 1:
+	    (*info->fprintf_func) (info->stream, "y");
+	    break;
+	  case 2:
+	    (*info->fprintf_func) (info->stream, "z");
+	    break;
+	  case 3:
+	    (*info->fprintf_func) (info->stream, "w");
+	    break;
+	}
+      break;
+    case 'K':
+      break;
+
+    case ';':
+      (*info->fprintf_func) (info->stream, ".xyz\t");
+      break;
+	
+    case '&':
+      (*info->fprintf_func) (info->stream, ".");
+      if (l & (1 << 21))
+	(*info->fprintf_func) (info->stream, "w");
+      if (l & (1 << 24))
+	(*info->fprintf_func) (info->stream, "x");
+      if (l & (1 << 23))
+	(*info->fprintf_func) (info->stream, "y");
+      if (l & (1 << 22))
+	(*info->fprintf_func) (info->stream, "z");
+      (*info->fprintf_func) (info->stream, "\t");
+      break;
+	
+    case '8':
+      (*info->fprintf_func) (info->stream, "vf%d",
+			     (l >> OP_SH_FS) & OP_MASK_FS);
+      switch ((l >> 21) & 0x3)
+	{
+	  case 0:
+	    (*info->fprintf_func) (info->stream, "x");
+	    break;
+	  case 1:
+	    (*info->fprintf_func) (info->stream, "y");
+	    break;
+	  case 2:
+	    (*info->fprintf_func) (info->stream, "z");
+	    break;
+	  case 3:
+	    (*info->fprintf_func) (info->stream, "w");
+	    break;
+	}
+      break;
+    case 'J':
+      (*info->fprintf_func) (info->stream, "I");
+      break;
+
+    case 'Q':
+      (*info->fprintf_func) (info->stream, "Q");
+      break;
+
+    case 'X':
+      (*info->fprintf_func) (info->stream, "R");
+      break;
+
+    case 'U':
+      (*info->fprintf_func) (info->stream, "ACC");
+      break;
+
+    case 'O':
+      delta = (l >> 6) & 0x7fff;
+      delta <<= 3;
+      (*info->print_address_func) (delta, info);
+      break;
+
 
     case 'T':
     case 'W':
@@ -238,6 +358,16 @@ print_insn_arg (d, l, pc, info)
     case 'P':
       (*info->fprintf_func) (info->stream, "%d",
 			     (l >> OP_SH_PERFREG) & OP_MASK_PERFREG);
+      break;
+
+    case 'e':
+      (*info->fprintf_func) (info->stream, "%d",
+			     (l >> OP_SH_VECBYTE) & OP_MASK_VECBYTE);
+      break;
+
+    case '%':
+      (*info->fprintf_func) (info->stream, "%d",
+			     (l >> OP_SH_VECALIGN) & OP_MASK_VECALIGN);
       break;
 
     case 'H':
@@ -320,6 +450,14 @@ set_mips_isa_type (mach, isa, cputype)
     case bfd_mach_mips5000:
       target_processor = CPU_R5000;
       mips_isa = 4;
+      break;
+    case bfd_mach_mips5400:
+      target_processor = CPU_VR5400;
+      mips_isa = 3;
+      break;
+    case bfd_mach_mips5900:
+      target_processor = CPU_R5900;
+      mips_isa = 3;
       break;
     case bfd_mach_mips6000:
       target_processor = CPU_R6000;
@@ -416,8 +554,19 @@ _print_insn_mips (memaddr, word, info)
 	      d = op->args;
 	      if (d != NULL && *d != '\0')
 		{
+		  /* If this is an opcode completer, then do not emit
+		     a tab after the opcode.  */
+		  if (*d != '&' && *d != ';')
 		    (*info->fprintf_func) (info->stream, "\t");
 		  for (; *d != '\0'; d++)
+		    /* If this is an escape character, go ahead and print the
+		       next character in the arg string verbatim.  */
+		    if (*d == '#')
+		      {
+			d++;
+			(*info->fprintf_func) (info->stream, "%c", *d);
+		      }
+		    else
 		      print_insn_arg (d, word, memaddr, info);
 		}
 
@@ -481,6 +630,18 @@ print_insn_little_mips (memaddr, info)
   bfd_byte buffer[4];
   int status;
 
+#ifdef ARCH_dvp
+  {
+    /* bfd_mach_dvp_p is a macro which may evaluate its arguments more than
+       once.  Since dvp_mach_type is a function, ensure it's only called
+       once.  */
+    int mach = dvp_info_mach_type (info);
+
+    if (bfd_mach_dvp_p (info->mach)
+	|| bfd_mach_dvp_p (mach))
+      return print_insn_dvp (memaddr, info);
+  }
+#endif
 
 #if 1
   if (memaddr & 0x01)

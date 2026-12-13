@@ -1,5 +1,21 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* mips.h: Merge in the R5900 and VR5400 support of the Cygnus sky
+	tree.
+	(OP_MASK_VECBYTE, OP_SH_VECBYTE, OP_MASK_VECALIGN, OP_SH_VECALIGN)
+	(OP_MASK_VADDI, OP_SH_VADDI, OP_MASK_VUTREG, OP_SH_VUTREG)
+	(OP_MASK_VUSREG, OP_SH_VUSREG, OP_MASK_VUDREG, OP_SH_VUDREG)
+	(OP_MASK_VUFSF, OP_SH_VUFSF, OP_MASK_VUFTF, OP_SH_VUFTF)
+	(OP_MASK_VUDEST, OP_SH_VUDEST, OP_MASK_VUCALLMS, OP_SH_VUCALLMS):
+	Define.  Document the VU0 and VR5400 operand characters.
+	(INSN_5900, INSN_5400): Define, as 0x200 and 0x4000.
+	(INSN_GP32): Move to 0x2000.
+	(CPU_VR5400, CPU_R5900): Define.
+	(OPCODE_IS_MEMBER): Handle them.
+	(M_LQ_AB, M_SQ_AB): New macros.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* mips.h: Take the MIPS32 change of binutils CVS of 2000-09-14.
 
 2000-09-13  Anders Norlander  <anorland@acc.umu.se>

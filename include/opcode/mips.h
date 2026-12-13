@@ -130,6 +130,27 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA 02111-1307, USA.  *
 #define OP_MASK_SEL		0x7	/* The sel field of mfcZ and mtcZ. */
 #define OP_SH_CODE20		6	/* 20 bit breakpoint code */
 #define OP_MASK_CODE20		0xfffff
+#define OP_MASK_VECBYTE		0x7	/* Selector field is really 4 bits,
+					   but 0x8-0xf don't select bytes.  */
+#define OP_SH_VECBYTE		22
+#define OP_MASK_VECALIGN	0x7	/* Vector byte-align (alni.ob) op.  */
+#define OP_SH_VECALIGN		21
+#define OP_SH_VADDI		6
+#define OP_MASK_VADDI		0x1f
+#define OP_SH_VUTREG		16
+#define OP_MASK_VUTREG		0x1f
+#define OP_SH_VUSREG		11
+#define OP_MASK_VUSREG		0x1f
+#define OP_SH_VUDREG		6
+#define OP_MASK_VUDREG		0x1f
+#define OP_SH_VUFSF		21
+#define OP_MASK_VUFSF		0x3
+#define OP_SH_VUFTF		23
+#define OP_MASK_VUFTF		0x3
+#define OP_SH_VUDEST		21
+#define OP_MASK_VUDEST		0xf
+#define OP_SH_VUCALLMS		6
+#define OP_MASK_VUCALLMS	0x7fff
 
 /* This structure holds information for a particular instruction.  */
 
@@ -176,6 +197,7 @@ struct mips_opcode
    "i" 16 bit unsigned immediate (OP_*_IMMEDIATE)
    "j" 16 bit signed immediate (OP_*_DELTA)
    "k" 5 bit cache opcode in target register position (OP_*_CACHE)
+	     also vr5400 vector ops immediate operand
    "m" 20 bit breakpoint code (OP_*_CODE20)
    "o" 16 bit signed offset (OP_*_DELTA)
    "p" 16 bit PC relative branch target address (OP_*_DELTA)
@@ -206,6 +228,28 @@ struct mips_opcode
    "G" 5 bit destination register (OP_*_RD)
    "P" 5 bit performance-monitor register (OP_*_PERFREG)
    "H" 3 bit sel field (OP_*_SEL)
+   "e" 5 bit vector register byte specifier (OP_*_VECBYTE)
+   "%" 3 bit immediate vr5400 vector alignment operand (OP_*_VECALIGN)
+   see also "k" above
+   "0" vu0 immediate for viaddi
+   "1" vu0 fp reg position 1
+   "2" vu0 fp reg position 2
+   "3" vu0 fp reg position 3
+   "4" vu0 int reg position 1
+   "5" vu0 int reg position 2
+   "6" vu0 int reg position 3
+   "7" vu0 fp reg with ftf modifier
+   "8" vu0 fp reg with fsf modifier
+   "9" vi27 for vcallmsr
+   "#" optional suffix that must match if present
+   "K" dest operant completer, must match previous dest if present
+   "&" dest instruction completer
+   ";" dest instruction completer, must by xyz
+   "J" vu0 I register
+   "Q" vu0 Q register
+   "X" vu0 R register
+   "U" vu0 ACC register
+   "O" Immediate operand for vcallms instruction.
 
    Macro instructions:
    "A" General 32 bit expression
@@ -218,8 +262,12 @@ struct mips_opcode
    Other:
    "()" parens surrounding optional value
    ","  separates operands
+   "[]" brackets around index for vector-op scalar operand specifier (vr5400)
+   "+-" auto inc/dec decorators
 
    Characters used so far, for quick reference when adding more:
+   "Pe%[]" plus...
+   "0123456789+-#&;KJWXUO"
    "<>(),"
    "ABCDEFGHILMNPSTRVW"
    "abcdfhijklmopqrstuvwxz"
@@ -327,8 +375,12 @@ struct mips_opcode
 #define INSN_3900                   0x00000080
 /* MIPS32 instruction (4Kc, 4Km, 4Kp).  */
 #define INSN_MIPS32                 0x00000100
+/* Toshiba R5900 instruction */
+#define INSN_5900                   0x00000200
 /* 32-bit code running on a ISA3+ CPU. */
-#define INSN_GP32                   0x00001000
+#define INSN_GP32                   0x00002000
+/* NEC VR5400 instruction.  */
+#define INSN_5400		    0x00004000
 
 /* CPU defines, use instead of hardcoding processor number. Keep this
    in sync with bfd/archures.c in order for machine selection to work.  */
@@ -344,6 +396,8 @@ struct mips_opcode
 #define CPU_R4600	4600
 #define CPU_R4650	4650
 #define CPU_R5000	5000
+#define CPU_VR5400	5400
+#define CPU_R5900	5900
 #define CPU_R6000	6000
 #define CPU_R8000	8000
 #define CPU_R10000	10000
@@ -368,6 +422,8 @@ struct mips_opcode
      || ((cpu == CPU_VR4100 || cpu == CPU_R4111)			\
 	 && ((insn)->membership & INSN_4100) != 0)			\
      || (cpu == CPU_MIPS32 && ((insn)->membership & INSN_MIPS32) != 0)	\
+     || (cpu == CPU_R5900 && ((insn)->membership & INSN_5900) != 0)	\
+     || (cpu == CPU_VR5400 && ((insn)->membership & INSN_5400) != 0)	\
      || (cpu == CPU_R3900  && ((insn)->membership & INSN_3900) != 0))
 
 /* This is a list of macro expanded instructions.
@@ -477,6 +533,7 @@ enum {
     M_LI_SS,
     M_LL_AB,
     M_LLD_AB,
+    M_LQ_AB,
     M_LS_A,
     M_LW_A,
     M_LW_AB,
@@ -545,6 +602,7 @@ enum {
     M_SB_AB,
     M_SH_A,
     M_SH_AB,
+    M_SQ_AB,
     M_SW_A,
     M_SW_AB,
     M_SWC0_A,

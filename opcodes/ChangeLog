@@ -1,5 +1,20 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* mips-opc.c: Merge in the R5900 (MMI, COP2 macro mode, COP1
+	extensions) and VR5400 instructions of the Cygnus sky tree.
+	(T5, N5, G1, G3): Define.
+	(c.lt.s, c.le.s): Add the R5900 patterns.
+	(lq, sq): Add the "t,A(b)" macros.
+	(vadd.w, vmaxx.w, vmul.w, vsub.w): New.
+	(vsqrt): Correct the opcode.
+	* mips-dis.c (print_insn_arg): Handle the VU0 and VR5400 operands.
+	(set_mips_isa_type): Handle bfd_mach_mips5400 and
+	bfd_mach_mips5900.
+	(_print_insn_mips): Handle opcode completers and the `#' escape.
+	(print_insn_little_mips): Hand DVP code to print_insn_dvp.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* mips-opc.c, mips-dis.c: Take the MIPS32 change of binutils CVS
 	of 2000-09-14.
 
