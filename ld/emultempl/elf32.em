@@ -988,6 +988,37 @@ EOF
 if test x"$LDEMUL_PLACE_ORPHAN" != xgld"$EMULATION_NAME"_place_orphan; then
 cat >>e${EMULATION_NAME}.c <<EOF
 
+/* Find the last output section before given output statement.
+   Used by place_orphan.  */
+
+static asection *
+output_prev_sec_find (os)
+     lang_output_section_statement_type *os;
+{
+  asection *s = (asection *) NULL;
+  lang_statement_union_type *u;
+  lang_output_section_statement_type *lookup;
+
+  for (u = lang_output_section_statement.head;
+       u != (lang_statement_union_type *) NULL;
+       u = lookup->next)
+    {
+      lookup = &u->output_section_statement;
+      if (lookup == os)
+	break;
+      if (lookup->bfd_section != NULL
+	  && lookup->bfd_section != bfd_abs_section_ptr
+	  && lookup->bfd_section != bfd_com_section_ptr
+	  && lookup->bfd_section != bfd_und_section_ptr)
+	s = lookup->bfd_section;
+    }
+
+  if (u == NULL)
+    return NULL;
+
+  return s;
+}
+
 /* Place an orphan section.  We use this to put random SHF_ALLOC
    sections in the right segment.  */
 
@@ -1017,6 +1048,21 @@ gld${EMULATION_NAME}_place_orphan (file, s)
   lang_output_section_statement_type *os;
 
   secname = bfd_get_section_name (s->owner, s);
+
+#if defined (TARGET_IS_elf32l5900) || defined (TARGET_IS_elf32elmip)
+/* ??? from elf/mips.h which we probably shouldn't include */
+#define SHNAME_DVP_OVERLAY_PREFIX ".DVP.overlay."
+  if (strncmp (secname, SHNAME_DVP_OVERLAY_PREFIX,
+	       sizeof (SHNAME_DVP_OVERLAY_PREFIX) -1) == 0)
+    {
+      lang_output_section_statement_type *os =
+	lang_output_section_statement_lookup (secname);
+
+      os->addr_tree = exp_intop (0);
+      wild_doit (&os->children, s, os, file);
+      return true;
+    }
+#endif
 
   /* Look through the script to see where to place this section.  */
   os = lang_output_section_find (secname);
@@ -1150,7 +1196,7 @@ gld${EMULATION_NAME}_place_orphan (file, s)
 
   if (place != NULL)
     {
-      asection *snew, **pps;
+      asection *snew, **pps, *bfd_section;
 
       stat_ptr = &add;
 
@@ -1166,7 +1212,13 @@ gld${EMULATION_NAME}_place_orphan (file, s)
       stat_ptr = old;
 
       snew = os->bfd_section;
-      if (place->os->bfd_section != NULL || place->section != NULL)
+      bfd_section = place->os->bfd_section;
+      if (place->section == NULL && bfd_section == NULL)
+	bfd_section = output_prev_sec_find (place->os);
+
+      if (place->section != NULL
+	  || (bfd_section != NULL
+	      && bfd_section != snew))
 	{
 	  /* Shuffle the section to make the output file look neater.  */
 	  if (place->section == NULL)
@@ -1174,15 +1226,15 @@ gld${EMULATION_NAME}_place_orphan (file, s)
 #if 0
 	      /* Finding the end of the list is a little tricky.  We
 		 make a wild stab at it by comparing section flags.  */
-	      flagword first_flags = place->os->bfd_section->flags;
-	      for (pps = &place->os->bfd_section->next;
+	      flagword first_flags = bfd_section->flags;
+	      for (pps = &bfd_section->next;
 		   *pps != NULL && (*pps)->flags == first_flags;
 		   pps = &(*pps)->next)
 		;
 	      place->section = pps;
 #else
 	      /* Put orphans after the first section on the list.  */
-	      place->section = &place->os->bfd_section->next;
+	      place->section = &bfd_section->next;
 #endif
 	    }
 

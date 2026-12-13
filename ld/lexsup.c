@@ -125,6 +125,8 @@ int parsing_defsym = 0;
 #define OPTION_INIT                     (OPTION_NO_UNDEFINED + 1)
 #define OPTION_FINI                     (OPTION_INIT + 1)
 #define OPTION_SECTION_START		(OPTION_FINI + 1)
+#define OPTION_ERRORS_TO_FILE		(OPTION_SECTION_START + 1)
+#define OPTION_TARGET_HELP		(OPTION_ERRORS_TO_FILE + 1)
 
 /* The long options.  This structure is used for both the option
    parsing and the help text.  */
@@ -275,6 +277,8 @@ static const struct ld_option ld_options[] =
       '\0', N_("PROGRAM"), N_("Set the dynamic linker to use"), TWO_DASHES },
   { {"embedded-relocs", no_argument, NULL, OPTION_EMBEDDED_RELOCS},
       '\0', NULL, N_("Generate embedded relocs"), TWO_DASHES},
+  { {"errors-to-file", required_argument, NULL, OPTION_ERRORS_TO_FILE},
+      '\0', N_("FILE"), N_("Save errors to FILE instead of printing to stderr"), TWO_DASHES },
   { {"fini", required_argument, NULL, OPTION_FINI},
      '\0', N_("SYMBOL"), N_("Call SYMBOL at unload-time"), ONE_DASH },
   { {"force-exe-suffix", no_argument, NULL, OPTION_FORCE_EXE_SUFFIX},
@@ -332,6 +336,8 @@ static const struct ld_option ld_options[] =
       '\0', N_("COUNT"), N_("Split output sections every COUNT relocs"), TWO_DASHES },
   { {"stats", no_argument, NULL, OPTION_STATS},
       '\0', NULL, N_("Print memory usage statistics"), TWO_DASHES },
+  { {"target-help", no_argument, NULL, OPTION_TARGET_HELP},
+      '\0', NULL, N_("Display target specific options"), TWO_DASHES },
   { {"task-link", required_argument, NULL, OPTION_TASK_LINK},
       '\0', N_("SYMBOL"), N_("Do task level linking"), TWO_DASHES },
   { {"traditional-format", no_argument, NULL, OPTION_TRADITIONAL_FORMAT},
@@ -815,6 +821,26 @@ parse_args (argc, argv)
 	      command_line.rpath_link = buf;
 	    }
 	  break;
+	case OPTION_ERRORS_TO_FILE:
+	  {
+	    FILE *fp = fopen (optarg, "w+");
+	    if (fp == NULL)
+	      {
+		fprintf (stderr,
+			 _("Can't redirect stderr to the file '%s'\n"),
+			 optarg);
+		xexit (1);
+	      }
+	    fclose (fp);
+	    if (freopen (optarg, "w+", stderr) == NULL)
+	      {
+		fprintf (stderr,
+			 _("Can't redirect stderr to the file '%s'\n"),
+			 optarg);
+		xexit (1);
+	      }
+	  }
+	  break;
 	case OPTION_RELAX:
 	  command_line.relax = true;
 	  break;
@@ -892,6 +918,9 @@ parse_args (argc, argv)
 	    set_section_start (sec_name, optarg2);
 	  }
 	  break;
+	case OPTION_TARGET_HELP:
+	  /* Mention any target specific options.  */
+	  exit (0);
 	case OPTION_TBSS:
 	  set_section_start (".bss", optarg);
 	  break;

@@ -1,5 +1,24 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* emulparams/elf32l5900.sh: New file, from the Cygnus sky tree.
+	* configure.tgt (mips*r5900*-*-elf*, dvp-*-*): Use elf32l5900.
+	* Makefile.am (ALL_EMULATIONS): Add eelf32l5900.o.
+	(eelf32l5900.c): New target.
+	* Makefile.in: Regenerate.
+	* emultempl/elf32.em (output_prev_sec_find): New.
+	(place_orphan): Use it.  Give .DVP.overlay. sections their own
+	output section at address 0.
+	* ldlang.c (walk_wild_section): Exclude a file if its archive is
+	excluded.
+	(lang_size_sections): BLOCK keeps a section within one block
+	instead of padding it.
+	(lang_leave_overlay): Override the default memory region.
+	* lexsup.c (OPTION_ERRORS_TO_FILE, OPTION_TARGET_HELP): Define.
+	(ld_options): Add --errors-to-file and --target-help.
+	(parse_args): Handle them.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in: Set version to 2.10-ee-001003.
 	* configure: Regenerate in the style of the Cygnus release.
 	* aclocal.m4: Regenerate.

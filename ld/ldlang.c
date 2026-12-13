@@ -40,6 +40,7 @@ Software Foundation, 59 Temple Place - Suite 330, Boston, MA
 
 #include <ctype.h>
 
+
 /* FORWARDS */
 static lang_statement_union_type *new_statement PARAMS ((enum statement_enum,
 							 size_t,
@@ -224,6 +225,23 @@ walk_wild_section (ptr, section, file, callback, data)
 	    match = fnmatch (list_tmp->name, file->filename, 0) == 0 ? true : false;
 	  else
 	    match = strcmp (list_tmp->name, file->filename) == 0 ? true : false;
+
+	  /* If this file is part of an archive, and the archive is
+	     excluded, exclude this file.  */
+	  if (! match
+	      && file->the_bfd != NULL
+	      && file->the_bfd->my_archive != NULL
+	      && file->the_bfd->my_archive->filename != NULL)
+	    {
+	      if (wildcardp (list_tmp->name))
+		match = fnmatch (list_tmp->name,
+				 file->the_bfd->my_archive->filename,
+				 0) == 0 ? true : false;
+	      else
+		match = strcmp (list_tmp->name,
+				file->the_bfd->my_archive->filename) == 0 ? true : false;
+	    }
+
 
 	  if (match)
 	    return;
@@ -2873,7 +2891,38 @@ lang_size_sections (s, output_section_statement, prev, fill, dot, relax)
 
 	    (void) lang_size_sections (os->children.head, os, &os->children.head,
 				       os->fill, dot, relax);
-	    
+
+	    /* BLOCK(ALIGN) does not pad the section out to a multiple of
+	       ALIGN.  Instead it keeps the section within a single block
+	       of ALIGN bytes: if the contents would run across a block
+	       boundary, the start of the section is moved up to the next
+	       boundary.  The size of the section is not changed.
+
+	       The contents were laid out at the old start address; with
+	       --warn-section-align a warning says how far the section
+	       was moved.
+
+	       An absolute section must not move.
+	       */
+	    after = (((os->bfd_section->vma
+		       + os->bfd_section->_raw_size / opb)
+		      & ~((bfd_vma) os->block_value - 1))
+		     == (os->bfd_section->vma & ~((bfd_vma) os->block_value - 1))
+		     ? os->bfd_section->vma
+		     : ALIGN_N (os->bfd_section->vma, (bfd_vma) os->block_value));
+	    if (bfd_is_abs_section (os->bfd_section))
+	      ASSERT (after == os->bfd_section->vma);
+	    else
+	      {
+		if (after != os->bfd_section->vma
+		    && config.warn_section_align)
+		  einfo (
+		    _("%P: warning: blocking changed start of section %s by %u bytes\n"),
+			 os->name, (unsigned int) (after - os->bfd_section->vma));
+
+		bfd_set_section_vma (0, os->bfd_section, after);
+	      }
+#if 0
             /* put the section within the requested block size, or align at
                the block boundary */
 	    after = ALIGN_N (os->bfd_section->vma
@@ -2886,6 +2935,7 @@ lang_size_sections (s, output_section_statement, prev, fill, dot, relax)
 	    else
 	      os->bfd_section->_raw_size = 
                 (after - os->bfd_section->vma) * opb;
+#endif
 	    dot = os->bfd_section->vma + os->bfd_section->_raw_size / opb;
 	    os->processed = true;
 
@@ -4742,9 +4792,12 @@ lang_leave_overlay (fill, memspec, phdrs, lma_memspec)
      const char *lma_memspec;
 {
   lang_memory_region_type *region;
+  lang_memory_region_type *default_region;
   lang_memory_region_type *lma_region;
   struct overlay_list *l;
   struct lang_nocrossref *nocrossref;
+
+  default_region = lang_memory_region_lookup ("*default*");
 
   if (memspec == NULL)
     region = NULL;
@@ -4765,10 +4818,18 @@ lang_leave_overlay (fill, memspec, phdrs, lma_memspec)
 
       if (fill != 0 && l->os->fill == 0)
 	l->os->fill = fill;
-      if (region != NULL && l->os->region == NULL)
+
+      /* Assign a region to the sections, if one has been specified.
+	 Override the assignment of the default section, but not
+	 other sections.  */
+      if (region != NULL
+	  && (l->os->region == NULL
+	      || l->os->region == default_region))
 	l->os->region = region;
+
       if (lma_region != NULL && l->os->lma_region == NULL)
         l->os->lma_region = lma_region;
+
       if (phdrs != NULL && l->os->phdrs == NULL)
 	l->os->phdrs = phdrs;
 
