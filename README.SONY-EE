@@ -106,6 +106,86 @@ ld/ld-new.exe and those of binutils/ (nm-new.exe and strip-new.exe for
 nm and strip, cxxfilt.exe for c++filt).
 
 
+Checking
+--------
+
+The GNU/Linux programs were compared with Sony's, those of its 2002
+package ee001003_1.tgz (sha256 of ee-as b8cfdb6e..., the ee-as of SDK
+2.4 too; ee-dvp-as 9011fe92..., ee-ld 94b8f90c..., ee-gasp
+77d8732f..., ee-dvp-gasp d6db2224..., ee-objdump 2f52b836...), both
+run on glibc 2.44.
+
+- The assembler on 10,882 assembly files that Sony's compilers wrote
+  from gcc.c-torture, gcc.dg and g++.old-deja at -O2 -G0, -O0 -G8 and
+  -O2 -g (6,391 by the cc1 and cc1plus of 2.9-ee-991111b, 4,491 by
+  those of 2.96-ee-001003-1), and on the 50 .s files of the samples of
+  SDK 2.4.2, plain, with -G0 and with -g: the objects, the messages
+  and the exit status are the same.
+- The binutils on 641 of those objects: objdump -d -r, -x, -s, -g, -G
+  and -d -l -S, nm, nm -a and nm -C -n, size and size -A, readelf -a
+  and -w, strings -a, objcopy, objcopy -O binary and -O srec, strip
+  and strip -g, ar rc and ar rcs, and c++filt on the symbols: the
+  same.  Archives are compared with the owner and mode of each member
+  (which come from the host) and the date of the symbol table masked.
+- ld on 2,174 objects of Sony's ee-as: -r, a final link with a map,
+  --gc-sections, -N, and a whole program against the libraries of
+  Sony's package with a map and --cref, for each object, and -r and a
+  final link with a map of 8 objects at a time; -V, --verbose and
+  --help: the same.  A map's *fill* sizes are compared in their low 32
+  bits: ld prints them from an int passed for a 64-bit value, and the
+  rest is what the stack holds, in Sony's ld as in this one.
+- The DVP assembler on the 198 VU and DMA sources of the samples, with
+  a stand-in for the vumacros.h the disc lacks, without options and
+  with -stalls-pipeline, -no-fetching, -no-interdependency,
+  -read-old-value, -no-dma and all of the first four: the same in all
+  1,386 runs, 799 of which end in errors.  On 2,300 generated VU
+  programs, without options, with -stalls-pipeline and with the first
+  four: 6,885 of the 6,900 runs are the same.  Sony's program dies of
+  SIGSEGV in 774 of them, this one in the same way in 759; in the 15
+  others, on 7 programs, it dies too in 12, after another number of
+  warnings, and finishes in 3.
+- gasp and dvp-gasp on the 33 tests of gas/testsuite/gasp, plain and
+  with -a, -c ';', -u, -p and -s, and on the 198 sources: the same,
+  but for the 4 runs that exhaust the address space (crash.asm with
+  -u, pl3.asm with -c ';'), which stop at another point on every run,
+  Sony's too.
+- --help, --version, -v and -V of every program: the same.
+
+The Windows programs were compared in the same way under wibo 1.2.0
+with four fixes (github.com/Joseph-DiGiovanni/wibo) that deliver an
+access violation to the program's handlers, give the main thread the
+stack the program asks for, start a thread with an empty SEH chain and
+leave room above the entry point's frame; and under Wine 11.23 on the
+runs in which Sony's assembler exits non-zero and on samples.
+
+- The assembler: the same on all 10,882 files and the 150 runs on the
+  samples under wibo; under Wine on the 12 files on which Sony's exits
+  non-zero, a sample of 3,628 and the 150 runs.
+- The binutils: the same on the 641 objects under wibo, and on 101 of
+  them under Wine.
+- ld: the same in every case under wibo, and on 200 of the objects
+  under Wine.
+- The DVP assembler: the same on the samples under wibo and Wine.  Of
+  the 6,900 runs on generated programs 785, on 263 programs, differ
+  under wibo; under Wine 93 of the 900 runs on the first 300 programs
+  differ, the same ones as under wibo.  774 of the 785 are the runs in
+  which Sony's program dies of SIGSEGV: the Windows one finishes in
+  672 of them, exits with 1 in 15 and dies of an access violation in
+  87.  The other 11, on 5 programs, depend on memory outside the
+  arrays of gas/config/tc-dvp.c: on 2, whose first instruction is an
+  SQ, it compares that with the element before its table of
+  instructions, which holds other bytes on Windows, and warns; on 3 it
+  writes past the end of its table of 50 branches, and the Windows
+  program dies (with a larger table it gives Sony's output).
+- gasp, dvp-gasp and the options of every program: as on GNU/Linux,
+  under wibo and Wine.
+
+The comparison folds what every Windows program does: text written
+with CR LF, a program's name with .exe in the directory Windows gives
+argv[0], and the backslash ld puts between a -L directory and the name
+of a library.
+
+
 Licence of this tree
 --------------------
 
