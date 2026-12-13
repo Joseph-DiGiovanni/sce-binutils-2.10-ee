@@ -1,5 +1,16 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure.in: Compile mips-dis.lo, mips-opc.lo, mips16-opc.lo,
+	dvp-dis.lo and dvp-opc.lo for bfd_dvp_arch.
+	* configure: Likewise.
+	* Makefile.am (ALL_MACHINES): Add dvp-dis.lo and dvp-opc.lo.
+	(dvp-dis.lo, dvp-opc.lo): New rules.
+	(mips-dis.lo): Compile with @archdefs@.
+	* Makefile.in: Likewise.
+	* disassemble.c (ARCH_mips): Define if ARCH_dvp is.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* dvp-opc.c, dvp-dis.c: New files, from the Cygnus sky tree.
 	* dvp-opc.c: Include opcode/ee-reg.h.
 	(parse_vfreg, parse_bcftreg, parse_ffstreg, parse_freg)
