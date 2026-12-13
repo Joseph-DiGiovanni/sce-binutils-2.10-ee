@@ -989,6 +989,11 @@ case "${noconfigdirs}" in
   *target-newlib*) noconfigdirs="$noconfigdirs target-libgloss" ;;
 esac
 
+# expect, and dejagnu with it, cannot be built without tcl.
+if [ ! -d ${srcdir}/tcl ]; then
+  noconfigdirs="$noconfigdirs expect dejagnu"
+fi
+
 # Make sure we don't let GNU ld be added if we didn't want it.
 if [ x$with_gnu_ld = xno ]; then
   use_gnu_ld=no

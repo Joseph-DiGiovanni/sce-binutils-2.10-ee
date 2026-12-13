@@ -1,5 +1,9 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* COPYING: The GNU GPL version 3, not version 2.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* dis-asm.h (print_insn_dvp, dvp_insn_p): Declare.
 
 2000-08-24  Greg McGary  <greg@mcgary.org>

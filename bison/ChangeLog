@@ -1,3 +1,7 @@
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* COPYING: The GNU GPL version 3, not version 2.
+
 Sun Feb 28 23:03:48 1999  Geoffrey Noer  <noer@cygnus.com>
 
 	* configure.in: Require autoconf 2.13

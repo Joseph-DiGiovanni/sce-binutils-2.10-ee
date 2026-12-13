@@ -1,3 +1,7 @@
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* COPYING: The GNU GPL version 3, not version 2.
+
 Thu May 27 20:23:37 1999  Andrew Cagney  <cagney@b1.cygnus.com>
 
 	* cmp.c (main): Test for definition of O_BINARY. HAVE_SETMODE does

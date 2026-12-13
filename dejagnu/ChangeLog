@@ -1,3 +1,7 @@
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* COPYING: The GNU GPL version 3, not version 2.
+
 2000-09-11  Angela Marie Thomas <angela@cygnus.com>
 
 	* baseboards/vx386.exp: New file.

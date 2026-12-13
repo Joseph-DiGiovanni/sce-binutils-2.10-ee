@@ -1,0 +1,74 @@
+Sony's GNU binutils for the Emotion Engine, 2.10-ee-001003-1
+============================================================
+
+The binutils of Sony Computer Entertainment's Linux tool chain
+2.96-ee-001003-1, rebuilt for i686 GNU/Linux with a modern GCC:
+
+  ee-as       GNU assembler 2.10-ee-001003-1 (gas/as-new)
+  ee-dvp-as   the assembler for the VU, VIF, DMA and GIF (dvp-gas/as-new)
+  ee-gasp, ee-dvp-gasp
+              their preprocessor (gas/gasp-new, dvp-gas/gasp-new)
+  ee-ld       GNU ld 2.10-ee-001003-1 (ld/ld-new)
+  ee-ar, ee-nm, ee-objcopy, ee-objdump, ee-ranlib, ee-readelf,
+  ee-size, ee-strings, ee-strip, ee-addr2line, ee-c++filt
+              GNU binutils 2.10-ee-001003-1 (binutils/)
+
+The source Sony released, src.tar.gz of its tool chain package, has
+not survived whole.  The copy on the SCEA Tool & Library CD 2.4.2
+(DTL-S2324, archive.org item ps2_sdks) breaks off in gcc/config, and
+the first commit holds what it preserves: the top level, bfd, binutils,
+gas and the build tools.  The commits after it complete the tree:
+
+- include, intl, libiberty, opcodes and ld from the public binutils
+  CVS of the same weeks;
+- the Emotion Engine support Cygnus kept outside that CVS (the R5900
+  instructions, the DVP opcodes, the linker, the revision of the DVP
+  assembler Sony patched), rebuilt from Cygnus' 1999 sky tree and from
+  Sony's binaries, which carry their debugging information;
+- Sony's 2002 sce-patch, the patch its package's build instructions
+  apply.
+
+Each commit says where its files come from and how they were checked;
+each change has its ChangeLog entry.  The tree has none of gcc, gdb,
+newlib or libstdc++.
+
+
+Building
+--------
+
+You need a C compiler for i686 GNU/Linux (gcc -m32 and a 32-bit C
+library) and a flex or lex, which the configure scripts of gas, ld and
+binutils run to learn the name of the file it writes.  The tree
+carries the byacc, bison and flex that make the parsers of gas, ld and
+binutils; the recipe builds them first, as Sony's build used them.
+From the directory that holds the tree, named src:
+
+  mkdir build && cd build
+  CC="gcc -m32"
+  CFLAGS="-O2 -std=gnu89 -fcommon -fwrapv -fno-strict-aliasing"
+  CC="$CC" CFLAGS="$CFLAGS" ../src/configure --prefix=/usr/local/sce/ee/gcc \
+    --host=i686-pc-linux-gnu --target=ee --without-sim --disable-sim \
+    --disable-nls
+  make CC="$CC" CFLAGS="$CFLAGS" all-flex all-gas all-dvp-gas all-ld \
+    all-binutils
+
+Name the tree src and build in a directory beside it, as Sony's build
+instructions do: the programs then name their source files as Sony's
+do when an assertion fails (../../src/gas/write.c).  The prefix is
+Sony's; ld searches its libraries below it.  Sony's programs call
+glibc's gettext, but its package has no message catalogs for them:
+they print the messages of the source, as these do.
+
+
+Licence of this tree
+--------------------
+
+This tree, Sony's sources and the changes to them, is distributed
+under the GNU General Public License, version 3 (COPYING).  Its
+sources are free software under version 2 of that licence
+(COPYING.GPLv2) or (at your option) any later version, which allows
+that; their files keep their notices.  The files under other licences,
+the GNU Library General Public License (COPYING.LIB), newlib's
+(COPYING.NEWLIB) and the BSD- and MIT-style licences in their headers,
+keep them; they allow the files to be distributed as part of this
+tree.

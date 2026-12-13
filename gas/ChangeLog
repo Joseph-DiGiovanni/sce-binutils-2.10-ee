@@ -1,5 +1,9 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* COPYING: The GNU GPL version 3, not version 2.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	Sony's sce-patch:
 	* config/tc-mips.c (cop_interlocks): True for the R5900.
 	(mips_r59_bug_workaround, prev_insn_may_cause_r59_bug): New.
