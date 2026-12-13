@@ -1,5 +1,10 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/tc-mips.c (md_convert_frag): Move the new instructions
+	over the old ones with memmove, not memcpy.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* COPYING: The GNU GPL version 3, not version 2.
 
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
