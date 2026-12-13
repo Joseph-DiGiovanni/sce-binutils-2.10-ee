@@ -1,5 +1,26 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	Sony's sce-patch:
+	* config/tc-mips.c (cop_interlocks): True for the R5900.
+	(mips_r59_bug_workaround, prev_insn_may_cause_r59_bug): New.
+	(check_branch_or_jump_insn): New function.
+	(append_insn): Pad a backward branch closing a loop of fewer than
+	five instructions with nops for the Emotion Engine; an error in a
+	noreorder section.  Do not fill the delay slot of a branch
+	closing a loop of five.  Set the labels before the nops it emits.
+	(macro_build): Handle the `1' operand.
+	(macro): Handle M_LQC2_AB and M_SQC2_AB.
+	* config/tc-dvp.c (read_old_value, OPTION_READ_OLD_VALUE): New.
+	(md_longopts, md_parse_option): Add -read-old-value.
+	(look_for_resource_hazards): Warn about reading the Q or P
+	register early only with -read-old-value, in new words.
+	(create_vuoverlay_section): Zero the byte of the space frag.
+	* gasp.c (change_base): Copy the fraction of a floating-point
+	literal.
+	* configure (VERSION): 2.10-ee-001003-1.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/tc-dvp.c (record_LIW): Record an upper `ft' that is not
 	a destination as the second source operand.  Do not warn about a
 	conditional branch using the destination of a preceding sq or isw.

@@ -1,3 +1,8 @@
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* Makefile.in (CFLAGS_FOR_TARGET, LDFLAGS_FOR_TARGET)
+	(CXXFLAGS_FOR_TARGET): Add -G0, by Sony's sce-patch.
+
 2000-09-30  Alexandre Oliva  <aoliva@redhat.com>
 
 	* Makefile.in (DEVO_SUPPORT): Added gettext.m4, libtool.m4,

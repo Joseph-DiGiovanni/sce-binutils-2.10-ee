@@ -1,5 +1,9 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* configure (VERSION): 2.10-ee-001003-1, by Sony's sce-patch.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* emulparams/elf32l5900.sh: New file, from the Cygnus sky tree.
 	* configure.tgt (mips*r5900*-*-elf*, dvp-*-*): Use elf32l5900.
 	* Makefile.am (ALL_EMULATIONS): Add eelf32l5900.o.

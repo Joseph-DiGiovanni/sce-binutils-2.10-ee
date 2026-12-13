@@ -1,3 +1,7 @@
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* configure (VERSION): 2.10-ee-001003-1, by Sony's sce-patch.
+
 2000-09-13  Anders Norlander  <anorland@acc.umu.se>
 
 	* readelf.c (get_machine_flags): Also print EF_MIPS_MACH field.

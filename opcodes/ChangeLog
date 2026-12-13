@@ -1,5 +1,10 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* mips-opc.c (mips_builtin_opcodes): lqc2 and sqc2 with an address
+	as macros, by Sony's sce-patch.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in: Compile mips-dis.lo, mips-opc.lo, mips16-opc.lo,
 	dvp-dis.lo and dvp-opc.lo for bfd_dvp_arch.
 	* configure: Likewise.

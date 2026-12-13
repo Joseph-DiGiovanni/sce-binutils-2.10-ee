@@ -1,5 +1,9 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* mips.h (M_LQC2_AB, M_SQC2_AB): New, by Sony's sce-patch.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* dvp.h: New file, from the Cygnus sky tree.
 	(struct dvp_opcode): New member latency.
 	(VU_IS_EBIT, VU_FLAG_OP): Define.
