@@ -1,5 +1,11 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* fnmatch.c: Include <string.h>.
+	(fnmatch): Let a * take no character and a ? one, and with
+	FNM_FILE_NAME neither take a slash, as the GNU C library does.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* qsort.c: New file.
 	* configure.in (*-*-mingw32*): Add qsort.o to LIBOBJS.
 	* configure: Likewise.

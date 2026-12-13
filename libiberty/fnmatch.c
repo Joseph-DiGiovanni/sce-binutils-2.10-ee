@@ -46,6 +46,7 @@ Boston, MA 02111-1307, USA.  */
 #include <errno.h>
 #include <fnmatch.h>
 #include <ctype.h>
+#include <string.h>
 
 
 /* Comment out all this code if we are using the GNU C Library, and are not
@@ -108,20 +109,37 @@ fnmatch (pattern, string, flags)
 	      (n == string || ((flags & FNM_FILE_NAME) && n[-1] == '/')))
 	    return FNM_NOMATCH;
 
-	  for (c = *p++; c == '?' || c == '*'; c = *p++, ++n)
-	    if (((flags & FNM_FILE_NAME) && *n == '/') ||
-		(c == '?' && *n == '\0'))
-	      return FNM_NOMATCH;
+	  /* As in the GNU C library: a ? takes one character, a * none,
+	     and with FNM_FILE_NAME neither takes a slash.  */
+	  for (c = *p++; c == '?' || c == '*'; c = *p++)
+	    if (c == '?')
+	      {
+		if (*n == '\0' || ((flags & FNM_FILE_NAME) && *n == '/'))
+		  return FNM_NOMATCH;
+		++n;
+	      }
 
 	  if (c == '\0')
-	    return 0;
+	    return ((flags & FNM_FILE_NAME) && strchr (n, '/') != NULL
+		    ? FNM_NOMATCH : 0);
+
+	  if (c == '/' && (flags & FNM_FILE_NAME))
+	    {
+	      while (*n != '\0' && *n != '/')
+		++n;
+	      if (*n == '/' && fnmatch (p, n + 1, flags) == 0)
+		return 0;
+	      return FNM_NOMATCH;
+	    }
 
 	  {
 	    unsigned char c1 = (!(flags & FNM_NOESCAPE) && c == '\\') ? *p : c;
 	    c1 = FOLD (c1);
-	    for (--p; *n != '\0'; ++n)
+	    for (--p; *n != '\0' && !((flags & FNM_FILE_NAME) && *n == '/');
+		 ++n)
 	      if ((c == '[' || FOLD ((unsigned char)*n) == c1) &&
-		  fnmatch (p, n, flags & ~FNM_PERIOD) == 0)
+		  fnmatch (p, n, ((flags & FNM_FILE_NAME)
+				  ? flags : flags & ~FNM_PERIOD)) == 0)
 		return 0;
 	    return FNM_NOMATCH;
 	  }
