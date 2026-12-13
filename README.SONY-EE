@@ -31,7 +31,7 @@ gas and the build tools.  The commits after it complete the tree:
 
 Each commit says where its files come from and how they were checked;
 each change has its ChangeLog entry.  The tree has none of gcc, gdb,
-newlib or libstdc++.
+newlib or libstdc++, nor Cygnus' board support packages (bsp).
 
 
 Building

@@ -1,5 +1,10 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* bsp: Remove.
+	* README.SONY-EE: Say so.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* README.SONY-EE: Build the programs for Windows with
 	-mno-align-double -mno-ms-bitfields.
 
