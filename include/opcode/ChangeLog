@@ -1,5 +1,12 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* dvp.h: New file, from the Cygnus sky tree.
+	(struct dvp_opcode): New member latency.
+	(VU_IS_EBIT, VU_FLAG_OP): Define.
+	* ee-reg.h: New file.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* mips.h: Merge in the R5900 and VR5400 support of the Cygnus sky
 	tree.
 	(OP_MASK_VECBYTE, OP_SH_VECBYTE, OP_MASK_VECALIGN, OP_SH_VECALIGN)

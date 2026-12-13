@@ -1,5 +1,19 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* mips.h (R_MIPS15_S3, R_MIPS_DVP_11_PCREL, R_MIPS_DVP_27_S4)
+	(R_MIPS_DVP_11_S4, R_MIPS_DVP_U15_S3): New relocs.
+	(E_MIPS_MACH_5400, E_MIPS_MACH_5900, E_MIPS_MACH_5000): Define.
+	(SHT_DVP_OVERLAY_TABLE, SHNAME_DVP_OVERLAY_TABLE)
+	(SHNAME_DVP_OVERLAY_STRTAB, SHT_DVP_OVERLAY)
+	(SHNAME_DVP_OVERLAY_PREFIX, STO_DVP_DMA, STO_DVP_VIF, STO_DVP_GIF)
+	(STO_DVP_VU, STO_DVP_RES1, STO_DVP_RES2, STO_DVP_P): Define.
+	(Elf32_Dvp_External_Overlay, Elf32_Dvp_Internal_Overlay): New
+	types.
+	(bfd_dvp_elf32_swap_overlay_in, bfd_dvp_elf32_swap_overlay_out):
+	Declare.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* mips.h: Take the MIPS32 change of binutils CVS of 2000-09-14.
 
 2000-09-13  Anders Norlander  <anorland@acc.umu.se>

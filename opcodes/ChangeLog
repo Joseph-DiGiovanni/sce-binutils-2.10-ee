@@ -1,5 +1,18 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* dvp-opc.c, dvp-dis.c: New files, from the Cygnus sky tree.
+	* dvp-opc.c: Include opcode/ee-reg.h.
+	(parse_vfreg, parse_bcftreg, parse_ffstreg, parse_freg)
+	(parse_ireg): Look up the register with ee_find_reg.
+	(parse_ireg): Accept only vi0 to vi15.
+	(vu_lower_opcodes): Mark the insns which may not be in an E bit
+	delay slot and the flag insns.  Give the latency of the EFU insns.
+	(RegTable): New global.
+	(xyz_iscomp, find_reg, ee_find_reg, ee_find_reg_struct): New
+	functions.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* mips-opc.c: Merge in the R5900 (MMI, COP2 macro mode, COP1
 	extensions) and VR5400 instructions of the Cygnus sky tree.
 	(T5, N5, G1, G3): Define.
