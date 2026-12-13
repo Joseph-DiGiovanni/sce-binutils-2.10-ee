@@ -1,5 +1,10 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* README.SONY-EE: Build the programs for Windows with
+	-mno-align-double -mno-ms-bitfields.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* contrib/mingw32-cc: New file.
 	* README.SONY-EE: Say how to build the programs for Windows.
 	* .gitignore: Add /build-win/.

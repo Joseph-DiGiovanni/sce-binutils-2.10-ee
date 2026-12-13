@@ -1,5 +1,12 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* obstack.c (fooround, fooalign, DEFAULT_ALIGNMENT)
+	(DEFAULT_ROUNDING): As in the GNU C library since version 2.4.
+	(_obstack_newchunk): Add the alignment mask to the size of a new
+	chunk, as the GNU C library does.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* strerror.c (sys_nerr, sys_errlist): Do not declare them when
 	they are macros, as MinGW's are.
 

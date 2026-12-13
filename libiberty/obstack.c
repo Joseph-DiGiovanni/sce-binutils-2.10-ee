@@ -58,14 +58,15 @@
 #define POINTER char *
 #endif
 
-/* Determine default alignment.  */
-struct fooalign {char x; double d;};
+/* Determine default alignment and rounding as the GNU C library does
+   since version 2.4 (its uintmax_t is a long long on the hosts here).  */
+union fooround {long long i; long double d; POINTER p;};
+struct fooalign {char c; union fooround u;};
 #define DEFAULT_ALIGNMENT  \
-  ((PTR_INT_TYPE) ((char *) &((struct fooalign *) 0)->d - (char *) 0))
+  ((PTR_INT_TYPE) ((char *) &((struct fooalign *) 0)->u - (char *) 0))
 /* If malloc were really smart, it would round addresses to DEFAULT_ALIGNMENT.
    But in fact it might be less smart and round addresses to as much as
    DEFAULT_ROUNDING.  So we prepare for it to do that.  */
-union fooround {long x; double d;};
 #define DEFAULT_ROUNDING (sizeof (union fooround))
 
 /* When we copy a long block of data, this is the unit to do it with.
@@ -284,7 +285,7 @@ _obstack_newchunk (h, length)
   long already;
 
   /* Compute size for new chunk.  */
-  new_size = (obj_size + length) + (obj_size >> 3) + 100;
+  new_size = (obj_size + length) + (obj_size >> 3) + h->alignment_mask + 100;
   if (new_size < h->chunk_size)
     new_size = h->chunk_size;
 

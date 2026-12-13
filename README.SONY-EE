@@ -89,16 +89,21 @@ holds src:
       make CC=i686-linux-gcc CFLAGS="$CFLAGS" LIBIBERTY=)
   done
   B="$PWD/bison/bison -L $PWD/../src/bison/"
-  make CC="$CC" CFLAGS="$CFLAGS" $TOOLS BISON="$B" YACC="$B -y" \
-    LEX=$PWD/flex/flex all-gas all-dvp-gas all-ld all-binutils
+  make CC="$CC" CFLAGS="$CFLAGS -mno-align-double -mno-ms-bitfields" \
+    $TOOLS BISON="$B" YACC="$B -y" LEX=$PWD/flex/flex \
+    all-gas all-dvp-gas all-ld all-binutils
 
 LD names the MinGW linker for libtool, which otherwise takes the
 Microsoft linker's branch; LIBIBERTY keeps flex, which needs none of it,
 from linking with the Windows libiberty.  BISON, YACC and LEX name the
 tree's, which a build for another host does not look for.  The programs
-are gas/as-new.exe, gas/gasp-new.exe, dvp-gas/as-new.exe,
-dvp-gas/gasp-new.exe, ld/ld-new.exe and those of binutils/ (nm-new.exe
-and strip-new.exe for nm and strip, cxxfilt.exe for c++filt).
+are built with the structure layout of i386 GNU/Linux: MinGW's GCC
+aligns a long long and a double to 8 in a structure and lays bit-fields
+out as Microsoft's compiler does, and the assembler's obstacks would
+place its frags elsewhere than Sony's.  The programs are gas/as-new.exe,
+gas/gasp-new.exe, dvp-gas/as-new.exe, dvp-gas/gasp-new.exe,
+ld/ld-new.exe and those of binutils/ (nm-new.exe and strip-new.exe for
+nm and strip, cxxfilt.exe for c++filt).
 
 
 Licence of this tree
