@@ -1,5 +1,13 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* getopt.c (_getopt_internal): Take an ARGV-element for a long
+	option only when it begins.  Call two abbreviated matches
+	ambiguous only when they differ, or for getopt_long_only.  Word
+	the messages as the GNU C library does, naming the possibilities
+	of an ambiguous --option or -option.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* fnmatch.c: Include <string.h>.
 	(fnmatch): Let a * take no character and a ? one, and with
 	FNM_FILE_NAME neither take a slash, as the GNU C library does.

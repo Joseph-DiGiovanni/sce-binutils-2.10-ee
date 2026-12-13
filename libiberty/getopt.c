@@ -634,9 +634,13 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
      the ARGV-element is "-fu", do consider that an abbreviation of
      the long option, just like "--fu", and not "-f" with arg "u".
 
-     This distinction seems to be the most useful approach.  */
+     This distinction seems to be the most useful approach.
+
+     As in glibc's getopt, only an ARGV-element just begun can be a long
+     option: the rest of `-zv' after `-z' is short options.  */
 
   if (longopts != NULL
+      && nextchar == argv[optind] + 1 + (argv[optind][1] == '-')
       && (argv[optind][1] == '-'
 	  || (long_only && (argv[optind][2] || !my_index (optstring, argv[optind][1])))))
     {
@@ -647,6 +651,8 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
       int ambig = 0;
       int indfound = -1;
       int option_index;
+      /* What precedes the name in the messages, as in glibc's.  */
+      const char *prefix = argv[optind][1] == '-' ? "--" : "-";
 
       for (nameend = nextchar; *nameend && *nameend != '='; nameend++)
 	/* Do nothing.  */ ;
@@ -671,16 +677,29 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
 		pfound = p;
 		indfound = option_index;
 	      }
-	    else
-	      /* Second or later nonexact match found.  */
+	    else if (long_only || pfound->has_arg != p->has_arg
+		     || pfound->flag != p->flag || pfound->val != p->val)
+	      /* Second or later nonexact match found that differs, as
+		 glibc's getopt has it.  */
 	      ambig = 1;
 	  }
 
       if (ambig && !exact)
 	{
 	  if (opterr)
-	    fprintf (stderr, _("%s: option `%s' is ambiguous\n"),
-		     argv[0], argv[optind]);
+	    {
+	      /* Name all that differ from the first, as glibc's does.  */
+	      fprintf (stderr,
+		       _("%s: option '%s%s' is ambiguous; possibilities:"),
+		       argv[0], prefix, nextchar);
+	      for (p = longopts; p->name; p++)
+		if (!strncmp (p->name, nextchar, nameend - nextchar)
+		    && (p == pfound || long_only
+			|| pfound->has_arg != p->has_arg
+			|| pfound->flag != p->flag || pfound->val != p->val))
+		  fprintf (stderr, " '%s%s'", prefix, p->name);
+	      fprintf (stderr, "\n");
+	    }
 	  nextchar += strlen (nextchar);
 	  optind++;
 	  optopt = 0;
@@ -701,16 +720,9 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
 		{
 		  if (opterr)
 		    {
-		      if (argv[optind - 1][1] == '-')
-			/* --option */
-			fprintf (stderr,
-				 _("%s: option `--%s' doesn't allow an argument\n"),
-				 argv[0], pfound->name);
-		      else
-			/* +option or -option */
-			fprintf (stderr,
-				 _("%s: option `%c%s' doesn't allow an argument\n"),
-				 argv[0], argv[optind - 1][0], pfound->name);
+		      fprintf (stderr,
+			       _("%s: option '%s%s' doesn't allow an argument\n"),
+			       argv[0], prefix, pfound->name);
 
 		      nextchar += strlen (nextchar);
 
@@ -727,8 +739,8 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
 		{
 		  if (opterr)
 		    fprintf (stderr,
-			   _("%s: option `%s' requires an argument\n"),
-			   argv[0], argv[optind - 1]);
+			     _("%s: option '%s%s' requires an argument\n"),
+			     argv[0], prefix, pfound->name);
 		  nextchar += strlen (nextchar);
 		  optopt = pfound->val;
 		  return optstring[0] == ':' ? ':' : '?';
@@ -753,16 +765,8 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
 	  || my_index (optstring, *nextchar) == NULL)
 	{
 	  if (opterr)
-	    {
-	      if (argv[optind][1] == '-')
-		/* --option */
-		fprintf (stderr, _("%s: unrecognized option `--%s'\n"),
-			 argv[0], nextchar);
-	      else
-		/* +option or -option */
-		fprintf (stderr, _("%s: unrecognized option `%c%s'\n"),
-			 argv[0], argv[optind][0], nextchar);
-	    }
+	    fprintf (stderr, _("%s: unrecognized option '%s%s'\n"),
+		     argv[0], prefix, nextchar);
 	  nextchar = (char *) "";
 	  optind++;
 	  optopt = 0;
@@ -783,15 +787,7 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
     if (temp == NULL || c == ':')
       {
 	if (opterr)
-	  {
-	    if (posixly_correct)
-	      /* 1003.2 specifies the format of this message.  */
-	      fprintf (stderr, _("%s: illegal option -- %c\n"),
-		       argv[0], c);
-	    else
-	      fprintf (stderr, _("%s: invalid option -- %c\n"),
-		       argv[0], c);
-	  }
+	  fprintf (stderr, _("%s: invalid option -- '%c'\n"), argv[0], c);
 	optopt = c;
 	return '?';
       }
@@ -819,7 +815,8 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
 	    if (opterr)
 	      {
 		/* 1003.2 specifies the format of this message.  */
-		fprintf (stderr, _("%s: option requires an argument -- %c\n"),
+		fprintf (stderr,
+			 _("%s: option requires an argument -- '%c'\n"),
 			 argv[0], c);
 	      }
 	    optopt = c;
@@ -866,8 +863,8 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
 	if (ambig && !exact)
 	  {
 	    if (opterr)
-	      fprintf (stderr, _("%s: option `-W %s' is ambiguous\n"),
-		       argv[0], argv[optind]);
+	      fprintf (stderr, _("%s: option '-W %s' is ambiguous\n"),
+		       argv[0], nextchar);
 	    nextchar += strlen (nextchar);
 	    optind++;
 	    return '?';
@@ -885,7 +882,7 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
 		  {
 		    if (opterr)
 		      fprintf (stderr, _("\
-%s: option `-W %s' doesn't allow an argument\n"),
+%s: option '-W %s' doesn't allow an argument\n"),
 			       argv[0], pfound->name);
 
 		    nextchar += strlen (nextchar);
@@ -900,8 +897,8 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
 		  {
 		    if (opterr)
 		      fprintf (stderr,
-			       _("%s: option `%s' requires an argument\n"),
-			       argv[0], argv[optind - 1]);
+			       _("%s: option '-W %s' requires an argument\n"),
+			       argv[0], pfound->name);
 		    nextchar += strlen (nextchar);
 		    return optstring[0] == ':' ? ':' : '?';
 		  }
@@ -949,7 +946,7 @@ _getopt_internal (argc, argv, optstring, longopts, longind, long_only)
 		  {
 		    /* 1003.2 specifies the format of this message.  */
 		    fprintf (stderr,
-			   _("%s: option requires an argument -- %c\n"),
+			   _("%s: option requires an argument -- '%c'\n"),
 			   argv[0], c);
 		  }
 		optopt = c;
