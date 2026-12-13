@@ -1,5 +1,13 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* qsort.c: New file.
+	* configure.in (*-*-mingw32*): Add qsort.o to LIBOBJS.
+	* configure: Likewise.
+	* Makefile.in (CFILES): Add qsort.c.
+	(qsort.o): New dependencies.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* obstack.c (fooround, fooalign, DEFAULT_ALIGNMENT)
 	(DEFAULT_ROUNDING): As in the GNU C library since version 2.4.
 	(_obstack_newchunk): Add the alignment mask to the size of a new

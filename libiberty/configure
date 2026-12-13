@@ -1784,6 +1784,8 @@ if test -z "${setobjs}"; then
     # Under mingw32, sys_nerr and sys_errlist exist, but they are
     # macros, so the test below won't find them.
     vars="`echo $vars | sed -e 's/sys_nerr//' -e 's/sys_errlist//'`"
+    # msvcrt's qsort is not stable; sort as glibc's does.
+    LIBOBJS="$LIBOBJS qsort.o"
     cat >> confdefs.h <<\EOF
 #define HAVE_SYS_NERR 1
 EOF
