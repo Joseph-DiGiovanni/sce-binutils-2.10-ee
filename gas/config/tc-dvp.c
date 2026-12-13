@@ -1336,7 +1336,7 @@ void record_LIW (opcode, value, which_insn, branch_label)
       else if (!which_insn && opcode->syntax[i] == VFTREG)
  	LIW[insn_count].lower.fdest = (value >> 16) & 0x1f;
       else if (opcode->syntax[i] == VFTREG || opcode->syntax[i] == UBCFTREG)
-	LIW[insn_count].upper.fdest = (value >> 16) & 0x1f;
+	LIW[insn_count].upper.fop2 = (value >> 16) & 0x1f;
 
       if (opcode->syntax[i] == VFSREG)
 	{
@@ -1506,7 +1506,9 @@ void record_LIW (opcode, value, which_insn, branch_label)
 	       LIW[insn_count-1].lower.idest == LIW[insn_count].lower.idest)
               || (LIW[insn_count].lower.iop1 &&
 	          LIW[insn_count-1].lower.idest == LIW[insn_count].lower.iop1))
-	  && ! insn_is_flag_op)
+	  && ! insn_is_flag_op
+	  && strcmp(LIW[insn_count-1].lower.name, "sq")
+	  && strcmp(LIW[insn_count-1].lower.name, "isw"))
         as_warn_where (file, lineno, "the destination of previous instruction is used in conditional branch instruction");
 
      /* Upper instruction refers the I register and the corresponding lower
@@ -2066,21 +2068,25 @@ look_for_resource_hazards ()
 	        new_i = i+1;
 	    }
     
-	  if ((LIW[i].lower.idest 
+	  if (((!strcmp (LIW[i].lower.name, "ilw")
+		|| !strcmp (LIW[i].lower.name, "ilwr"))
+	       && LIW[i].lower.idest 
 	       && (LIW[i].lower.idest == LIW[new_i].lower.idest 
 	           || LIW[i].lower.idest == LIW[new_i].lower.iop1
 		   || LIW[i].lower.idest == LIW[new_i].lower.iop2))
-	       || (LIW[i].lower.iop1
-		   && (LIW[i].lower.iop1 == LIW[new_i].lower.idest
-	               || LIW[i].lower.iop1 == LIW[new_i].lower.iop1
-		       || LIW[i].lower.iop1 == LIW[new_i].lower.iop2)))
+	      || ((!strcmp (LIW[i].lower.name, "isw")
+		   || !strcmp (LIW[i].lower.name, "iswr"))
+		  && LIW[i].lower.iop1
+		  && (LIW[i].lower.iop1 == LIW[new_i].lower.idest
+		      || LIW[i].lower.iop1 == LIW[new_i].lower.iop1
+		      || LIW[i].lower.iop1 == LIW[new_i].lower.iop2)))
 	    as_warn_where (LIW[i].file, LIW[i].line_no, "integer register data hazard");
 	 }
 
       if ((LIW[i].lower.fdest || LIW[i].upper.fdest) && stalls_pipeline)
         {
 	  new_i = i+1;
-	  distance = 0;
+	  distance = 1;
 	  while (distance < 4 && LIW[new_i].file)  
 	    {
 	      if (LIW[i].lower.fdest 
@@ -2091,7 +2097,7 @@ look_for_resource_hazards ()
 		         && LIW[i].lower.fdest & LIW[new_i].upper.dotdest
 		         && (LIW[i].lower.fdest == LIW[new_i].upper.fop1
 			  || LIW[i].lower.fdest == LIW[new_i].upper.fop2))))
-	        as_warn_where (LIW[i].file, LIW[i].line_no, "floating point register data hazard");
+	        as_warn_where (LIW[new_i].file, LIW[new_i].line_no, "floating point register data hazard");
 		 
 	      if (LIW[i].upper.fdest
 		  && ((LIW[new_i].upper.fdest
@@ -2101,7 +2107,7 @@ look_for_resource_hazards ()
 		      || (LIW[new_i].lower.fdest
 			  && LIW[i].upper.fdest == LIW[new_i].lower.fdest
 			  && LIW[i].upper.dotdest & LIW[new_i].lower.dotdest)))
-	        as_warn_where (LIW[i].file, LIW[i].line_no, "floating point register data hazard");
+	        as_warn_where (LIW[new_i].file, LIW[new_i].line_no, "floating point register data hazard");
 
 	     if ((LIW[i].upper.fdest || LIW[i].lower.fdest)
 	         && (LIW[new_i].branch.label || LIW[new_i].branch.address != -1))
@@ -2183,7 +2189,9 @@ up:
 		   else
 		     {
 		        branch_occured[k].insn = new_j;
-		        branch_occured[k++].distance = distance;
+			/* distance have to be increased for an instruction
+			   in BDS and the branch target instruction. */
+		        branch_occured[k++].distance = distance + 2;
 		     }
 		 }
 
@@ -2196,12 +2204,12 @@ up:
 	           if (LIW[j].lower.Q && stalls_pipeline)
 	             as_warn_where (LIW[j].file, LIW[j].line_no, "DIV resource hazard");
 
-	          if (LIW[j].upper.Q)
-	            if (!strcmp (LIW[j].lower.name, "waitq"))
-		      distance += 5;
-		    else
-		      as_warn_where (LIW[j].file, LIW[j].line_no,"the value of Q register is unpredictable");
-		}
+		   if (!strcmp (LIW[j].lower.name, "waitq"))
+		     distance += 13;
+		   else if (LIW[j].upper.Q)
+		     as_warn_where (LIW[j].file, LIW[j].line_no,"the value of Q register is unpredictable");
+
+		 }
 
 	      /* When the current calculation instruction, which uses the
 	 	 EFU such as ESIN, is being executed, the next instruction
@@ -3134,7 +3142,15 @@ vuoverlay_section_name (addr)
 
   as_where (&file, &lineno);
   for (fileno = 0; *file; ++file)
-    fileno = (fileno << 1) + *file;
+    {
+      /* Shifting by one bit per character only kept the last 32
+	 characters of the file name, so two long names that differed
+	 only at the start gave the same section name and the linker
+	 merged their overlays.  Use the hash of htab_hash_string in
+	 libiberty's hashtab.c instead, which keeps every character
+	 of the name.  */
+      fileno = fileno * 67 + (unsigned char) *file - 113;
+    }
   if (symbol_constant_p (addr))
     asprintf (&section_name, "%s.0x%x.%u.%u.%d", SHNAME_DVP_OVERLAY_PREFIX,
 	      (int) S_GET_VALUE (addr), fileno, lineno, counter);
