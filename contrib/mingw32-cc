@@ -1,0 +1,18 @@
+#!/bin/sh
+# Run the MinGW C compiler named by $MINGW_CC (default
+# i686-w64-mingw32-gcc) for the configure scripts of this tree, which
+# link with -o conftest and test for that file: MinGW compilers write
+# conftest.exe.  When the file named by -o has no suffix and the
+# compiler wrote NAME.exe, rename it to NAME.
+out=
+prev=
+for a in "$@"; do
+  [ "$prev" = -o ] && out=$a
+  prev=$a
+done
+${MINGW_CC:-i686-w64-mingw32-gcc} "$@" || exit
+case ${out##*/} in
+  ''|*.*) ;;
+  *) [ -f "$out.exe" ] && [ ! -e "$out" ] && mv -f "$out.exe" "$out" ;;
+esac
+exit 0

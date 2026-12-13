@@ -1,3 +1,8 @@
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* strerror.c (sys_nerr, sys_errlist): Do not declare them when
+	they are macros, as MinGW's are.
+
 2000-08-31  Hans-Peter Nilsson  <hp@axis.com>
 
 	* testsuite/demangle-expected: Add nine tests for

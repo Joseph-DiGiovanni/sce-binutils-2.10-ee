@@ -2,7 +2,8 @@ Sony's GNU binutils for the Emotion Engine, 2.10-ee-001003-1
 ============================================================
 
 The binutils of Sony Computer Entertainment's Linux tool chain
-2.96-ee-001003-1, rebuilt for i686 GNU/Linux with a modern GCC:
+2.96-ee-001003-1, rebuilt for i686 GNU/Linux with a modern GCC and
+built for Windows:
 
   ee-as       GNU assembler 2.10-ee-001003-1 (gas/as-new)
   ee-dvp-as   the assembler for the VU, VIF, DMA and GIF (dvp-gas/as-new)
@@ -58,6 +59,46 @@ do when an assertion fails (../../src/gas/write.c).  The prefix is
 Sony's; ld searches its libraries below it.  Sony's programs call
 glibc's gettext, but its package has no message catalogs for them:
 they print the messages of the source, as these do.
+
+For Windows the programs are cross-built on i686 GNU/Linux with a
+MinGW-w64 GCC for i686 that links with msvcrt.dll (Fedora's
+mingw32-gcc, for one) and its binutils.  The configure scripts of this
+tree link with `-o conftest' and look for that file, where MinGW
+compilers write conftest.exe: contrib/mingw32-cc runs the compiler
+MINGW_CC names (i686-w64-mingw32-gcc by default) and renames the file.
+The tree's bison and flex, which make the parsers of gas, ld and
+binutils, and the byacc that makes flex's are built for i686 GNU/Linux
+with i686-linux-gcc, a script the recipe writes that runs gcc -m32, as
+are the programs that run during the build.  From the directory that
+holds src:
+
+  mkdir build-win && cd build-win
+  printf '#!/bin/sh\nexec gcc -m32 "$@"\n' > i686-linux-gcc
+  chmod +x i686-linux-gcc && PATH=`pwd`:$PATH
+  CC=`cd ../src && pwd`/contrib/mingw32-cc
+  CFLAGS="-O2 -std=gnu89 -fcommon -fwrapv -fno-strict-aliasing"
+  TOOLS="AR=i686-w64-mingw32-ar RANLIB=i686-w64-mingw32-ranlib"
+  TOOLS="$TOOLS LD=i686-w64-mingw32-ld NM=i686-w64-mingw32-nm"
+  env CC="$CC" CFLAGS="$CFLAGS" $TOOLS CC_FOR_BUILD=i686-linux-gcc \
+    ../src/configure --prefix=/usr/local/sce/ee/gcc \
+    --build=i686-pc-linux-gnu --host=i686-pc-mingw32 --target=ee \
+    --without-sim --disable-sim --disable-nls
+  for d in byacc bison flex; do
+    (cd $d && CC=i686-linux-gcc CFLAGS="$CFLAGS" ../../src/$d/configure \
+      --host=i686-pc-linux-gnu --cache-file=/dev/null &&
+      make CC=i686-linux-gcc CFLAGS="$CFLAGS" LIBIBERTY=)
+  done
+  B="$PWD/bison/bison -L $PWD/../src/bison/"
+  make CC="$CC" CFLAGS="$CFLAGS" $TOOLS BISON="$B" YACC="$B -y" \
+    LEX=$PWD/flex/flex all-gas all-dvp-gas all-ld all-binutils
+
+LD names the MinGW linker for libtool, which otherwise takes the
+Microsoft linker's branch; LIBIBERTY keeps flex, which needs none of it,
+from linking with the Windows libiberty.  BISON, YACC and LEX name the
+tree's, which a build for another host does not look for.  The programs
+are gas/as-new.exe, gas/gasp-new.exe, dvp-gas/as-new.exe,
+dvp-gas/gasp-new.exe, ld/ld-new.exe and those of binutils/ (nm-new.exe
+and strip-new.exe for nm and strip, cxxfilt.exe for c++filt).
 
 
 Licence of this tree

@@ -1,5 +1,11 @@
 2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* contrib/mingw32-cc: New file.
+	* README.SONY-EE: Say how to build the programs for Windows.
+	* .gitignore: Add /build-win/.
+
+2026-12-12  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* configure.in: Leave out expect and dejagnu when the tree has
 	no tcl.
 	* README.SONY-EE: New file.
